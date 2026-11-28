@@ -6,7 +6,7 @@
 
 **完整解决 Abbaszadehpeivasti 与 Zamani ([arXiv:2509.06676v2](https://arxiv.org/abs/2509.06676v2)) 第 5 节的猜想 5.1、5.6 与 5.7**
 
-**作者：** 王逸凡（Yifan Wang，[`@XiaTiaoQAQ`](https://github.com/XiaTiaoQAQ)）· `wangyifan@404.fan`  
+**作者：** 王逸凡（YiFan Wang，[`@XiaTiaoQAQ`](https://github.com/XiaTiaoQAQ)）· `wangyifan@404.fan`  
 **Zenodo 永久归档：** v1.0.0 [`10.5281/zenodo.24632906`](https://doi.org/10.5281/zenodo.24632906) · 全版本 Concept DOI [`10.5281/zenodo.24632905`](https://doi.org/10.5281/zenodo.24632905)  
 **论文稿件：** [paper/extensions.pdf](paper/extensions.pdf)（[LaTeX 源码](paper/extensions.tex)）  
 **前序工作：** [`XiaTiaoQAQ/silver-drs-counterexample`](https://github.com/XiaTiaoQAQ/silver-drs-counterexample)（Zenodo v1.0.0 [`10.5281/zenodo.24619665`](https://doi.org/10.5281/zenodo.24619665)，v1.1.0 [`10.5281/zenodo.24621076`](https://doi.org/10.5281/zenodo.24621076)）
@@ -113,7 +113,7 @@ tectonic -X compile paper/extensions.tex
 
 ```bibtex
 @software{wang2026drslastshadow,
-  author       = {Wang, Yifan},
+  author       = {Wang, YiFan},
   title        = {Sharp Bounds and Counterexamples for the Last Douglas--Rachford Shadow},
   year         = {2026},
   month        = nov,

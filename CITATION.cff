@@ -4,7 +4,7 @@ message: "If you use these proofs, exact certificates, Lean 4 verifications, or 
 type: software
 authors:
   - family-names: Wang
-    given-names: Yifan
+    given-names: YiFan
     alias: XiaTiaoQAQ
     email: wangyifan@404.fan
 repository-code: "https://github.com/XiaTiaoQAQ/drs-last-shadow-bounds"
