@@ -9,6 +9,14 @@ authors:
     email: wangyifan@404.fan
 repository-code: "https://github.com/XiaTiaoQAQ/drs-last-shadow-bounds"
 url: "https://github.com/XiaTiaoQAQ/drs-last-shadow-bounds"
+doi: "10.5281/zenodo.24632906"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24632906"
+    description: "Zenodo archive for Release v1.0.0"
+  - type: doi
+    value: "10.5281/zenodo.24632905"
+    description: "Zenodo Concept DOI representing all versions"
 version: "v1.0.0"
 license: MIT
 date-released: "2026-11-29"

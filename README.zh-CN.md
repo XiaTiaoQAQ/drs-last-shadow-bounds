@@ -1,8 +1,13 @@
 # Douglas–Rachford 分裂末次影子目标差的精确界与反例
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24632906.svg)](https://doi.org/10.5281/zenodo.24632906)
+[![Verify Exact Certificates & Lean Kernel](https://github.com/XiaTiaoQAQ/drs-last-shadow-bounds/actions/workflows/verify.yml/badge.svg)](https://github.com/XiaTiaoQAQ/drs-last-shadow-bounds/actions/workflows/verify.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 **完整解决 Abbaszadehpeivasti 与 Zamani ([arXiv:2509.06676v2](https://arxiv.org/abs/2509.06676v2)) 第 5 节的猜想 5.1、5.6 与 5.7**
 
 **作者：** 王逸凡（Yifan Wang，[`@XiaTiaoQAQ`](https://github.com/XiaTiaoQAQ)）· `wangyifan@404.fan`  
+**Zenodo 永久归档：** v1.0.0 [`10.5281/zenodo.24632906`](https://doi.org/10.5281/zenodo.24632906) · 全版本 Concept DOI [`10.5281/zenodo.24632905`](https://doi.org/10.5281/zenodo.24632905)  
 **论文稿件：** [paper/extensions.pdf](paper/extensions.pdf)（[LaTeX 源码](paper/extensions.tex)）  
 **前序工作：** [`XiaTiaoQAQ/silver-drs-counterexample`](https://github.com/XiaTiaoQAQ/silver-drs-counterexample)（Zenodo v1.0.0 [`10.5281/zenodo.24619665`](https://doi.org/10.5281/zenodo.24619665)，v1.1.0 [`10.5281/zenodo.24621076`](https://doi.org/10.5281/zenodo.24621076)）
 
@@ -107,13 +112,15 @@ tectonic -X compile paper/extensions.tex
 ## 引用格式
 
 ```bibtex
-@misc{wang2026drslastshadow,
+@software{wang2026drslastshadow,
   author       = {Wang, Yifan},
   title        = {Sharp Bounds and Counterexamples for the Last Douglas--Rachford Shadow},
   year         = {2026},
   month        = nov,
-  howpublished = {GitHub repository},
-  url          = {https://github.com/XiaTiaoQAQ/drs-last-shadow-bounds}
+  version      = {v1.0.0},
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.24632906},
+  url          = {https://doi.org/10.5281/zenodo.24632906}
 }
 ```
 
