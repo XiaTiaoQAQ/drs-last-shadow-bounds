@@ -1,0 +1,18 @@
+{
+  "active_parameter": "1/5000",
+  "gain_coefficient": "1/1000",
+  "group_size": 5000000,
+  "doublings": 28,
+  "ratio_floor": "14933470044693",
+  "products": [
+    "1/100",
+    "1/10",
+    "1/4",
+    "1/2"
+  ],
+  "support_increment_twice": [
+    1,
+    -2,
+    1
+  ]
+}

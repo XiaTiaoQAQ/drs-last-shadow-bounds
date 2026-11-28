@@ -1,0 +1,46 @@
+\subsection{An adjacent-edge certificate uniform in the horizon}
+\begin{theorem}\label{th:adjacent}
+Write $l=\lambda$ and $C=\gamma L$. The sharp bound of Conjecture 5.1 holds for arbitrary admissible functions in every dimension and at every horizon if
+\[
+  C>0,\quad l>0,\quad 2C\le l,\quad C+l\le2,\quad l(C+l)\le2.
+\]
+In particular, for $0<l\le1$ the entire interval $0<C\le l/2$ is covered.
+\end{theorem}
+\begin{proof}
+Normalize and center as above. Let $n=N$, $m=n-1$, $s=1+m l$, $H=2s$, $\omega=l/H$, $e=1/(s+1)$ and $B=s/(s+1)$. Use $p_i,d_i,t$ as in the preceding proof. Throughout, an arrow from a point to another uses the slope at its source, and includes the smooth convex interpolation term for the first function. For $1\le i\le m$ use
+\[
+ U_i=i\omega,\quad R_i^f=\frac{i(i-1)l}{H},\qquad
+ R_i^g=\frac{i((i-1)l+1)}{H}.
+\]
+Set $U_0=R_0^f=R_0^g=0$. In each table $a=f,g$, include $i+1\to i$ with weight $U_i+R_i^a$, $i\to i+1$ with weight $R_i^a$, and $i\to0$ with weight $\omega$ for $1\le i\le m$. Here $i$ denotes $x_i$ in the smooth table and $y_i$ in the other table. Both last queried nodes $x_n,y_n$ send weight $1-U_m$ to zero. Add the smooth arrows $0\to x_n$, $y_n\to0$, and $y_n\to x_n$ with weights $e,e,B$. These weights are nonnegative, and outgoing minus incoming mass is one at each objective output and zero at the remaining nonorigin nodes.
+
+Let $S$ be the squared initial radius divided by $4s$ plus the weighted sum of the quadratic right sides of the interpolation inequalities. The left sides sum to $-F(y_n)$, hence it suffices that $S\ge0$. The affine equality trajectory gives the null direction $w_1=2s$, $d_i=1$, $p_i=t=0$. To check the first variation, its smooth and nonsmooth sample positions are $\xi_i=2s-(i-1)l$ and $\xi_i-1$, respectively. At each cut $i<n$ the moment identity is
+\[
+   U_i Z_i+lR_i^a=il,\qquad (a,Z_i)=(f,\xi_i),(g,\xi_i-1).
+\]
+Taking successive differences gives outgoing source moment $l$ at each interior node. At the last nonsmooth source the moment is one, at the last smooth $x_n$ it is two, and the gradient at the extra smooth $y_n$ has moment zero, using $e(s+1)=1$ and $B=se$. The value of the common nonsmooth slope accounts for the position derivative $-\delta y_n$, cancelling the initial-square derivative and the remaining source terms. Consequently one may set $w_1=0$ after subtracting the null direction in each coordinate.
+
+Write $V=\sum_{i=1}^m d_i$, $\Delta d_i=d_{i+1}-d_i$, $\Delta p_i=p_{i+1}-p_i$, and $r=H/(s+1)$. The following exact completion holds:
+\begin{align*}
+ HS={}&\tfrac12\|lV+(s+1)d_n+r t\|^2\\
+ &+\frac{(3s+1)\|p_n\|^2+2r(C-s)\langle p_n,t\rangle+(2s-Cr^2)\|t\|^2}{2C}\\
+ &+\sum_{i=1}^m\left[
+ \frac{l}{2C}\|p_i-i C\Delta d_i\|^2+
+ i\left((i-1)\frac{l(2-l-C)}2+\frac{2-l(l+C)}2\right)\|\Delta d_i\|^2\right.\\
+ &\hspace{40mm}\left.{}+
+ i\left((i-1)\frac{l}{C}+\frac{l-2C}{2C}\right)\|\Delta p_i\|^2\right].
+\end{align*}
+Here are details of the expansion. Put $d=d_i$, $D=d_{i+1}$, $p=p_i$, $P=p_{i+1}$. The two matched backward edges before adding their smooth square contribute
+$\|D\|^2+(l-1)\langle d,D\rangle+\langle d,P\rangle-\langle p,D\rangle$.
+A matched pair of symmetric cycles contributes
+$l\langle d,\Delta d_i\rangle+\|\Delta d_i\|^2+\|\Delta p_i\|^2/C$.
+The remaining nonsmooth cycle contributes
+$l\langle d,\Delta d_i-\Delta p_i\rangle+\|\Delta d_i\|^2-\|\Delta p_i\|^2$.
+Since $H(R_i^g-R_i^f)=i$, the surviving mixed term is $-il\langle p_i,\Delta d_i\rangle$. On summing the paired interior origin arrows, the terms in $d$ are $\omega l\|V\|^2/2+\omega(1-l/2)\sum_{i\le m}\|d_i\|^2$. All these individual interior diagonals cancel those from the edges. The last diagonal is $(s+1)^2/2$ in $HS$. Combining the last three smooth arrows and completing the square in $lV+(s+1)d_n$ gives the displayed two-by-two boundary form. These identities also cover $m=0$ with empty sums.
+
+All difference coefficients are nonnegative on the stated region. It gives $C\le1$. The boundary form has positive leading diagonal. Its determinant multiplied by $(s+1)^2/(2s)$ equals
+\[
+  s^3+(7-2C)s^2+(5-2C-2C^2)s+1>0.
+\]
+Indeed $7-2C\ge5$ and $5-2C-2C^2=1+2(1-C)(C+2)\ge1$. This proves the bound. The absolute-value instance in Theorem~\ref{th:scalar} gives equality. The standard-library checker \texttt{constant\_adjacent.py} verifies the polynomial moments, the polarized edge identity, cancellation of the interior and terminal diagonals, and the determinant in exact arithmetic.
+\end{proof}

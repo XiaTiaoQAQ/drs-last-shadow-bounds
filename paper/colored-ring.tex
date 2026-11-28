@@ -1,0 +1,51 @@
+\subsection{A fixed pair in 230 dimensions}
+\begin{theorem}\label{th:colored}
+At $\gamma=1$, $L=457/250$ one fixed convex pair on $\R^{230}$ and one
+unit start violate the bound at every dyadic $N\ge4096$. The dyadic
+last-shadow objective gaps tend to $+\infty$.
+\end{theorem}
+\begin{proof}
+Retain the preceding local template and its 33 distinguished directions.
+Orthonormalize the ten rational vectors in \texttt{colored-ring.json},
+in the listed order, to obtain the private axes. Their signed periods are
+\[
+ (-28,-20,-22,-24,-20,18,-16,-16,17,16).
+\]
+For an axis of signed period $p$ introduce an orthonormal family of
+$|p|$ new vectors. In block $j$ use vector $j\bmod |p|$ of that family
+times $\mathrm{sgn}(p)^{\lfloor j/|p|\rfloor}$. All families and the
+distinguished directions are mutually orthogonal. Within every block
+this is an isometry, and consecutive blocks share only the distinguished
+exit and entry. Local and adjacent supports thus follow from the same
+template certificate. The dimension is $33+\sum|p|=230$.
+
+At positive lag $n$, a private axis contributes to a cross product
+exactly when $|p|$ divides $n$, with sign $\mathrm{sgn}(p)^{n/|p|}$.
+For a distinguished source coordinate $i\in\{0,1\}$ and target
+coordinate $j\in\{0,1\}$ the product contributes when
+$n+j-i\equiv0\pmod{33}$. Replacing $n$ by $-n$ gives the reverse
+embedding. The verifier performs Gram--Schmidt on the rational basis
+seeds without square roots. If $u$ is a resulting orthogonal vector,
+the same-axis product is $\ip{v}{u}\ip{z}{u}/\norm{u}^2$.
+
+For every local slope and point their norms are at most one.
+Every cost and height is at least $10^{-14}$, and
+$R_{64}\min_{j<64}R_j\ge10^{14}$. Hence Cauchy--Schwarz and the window
+product bound in Theorem~\ref{th:ring} cover every lag $n\ge64$.
+For $2\le n<64$ let $b$ be a lower bound for $R_n$, and let
+$c,v,X$ be outward bounds for the source cost, target height and cross
+product ($c,v$ below, $X$ above). A sufficient condition for the
+forward support on all $r\ge b$ is
+\[
+ X\le0,\quad\text{or}\quad X^2\le4cv,\quad\text{or}\quad
+ vb^2\ge c\ \text{ and }\ c+vb^2\ge Xb .
+\]
+The last alternative uses monotonicity of $c/r+vr$ on $r\ge b$.
+For the reverse support interchange $c,v$ and use the reverse
+embedding. Dyadic rational enclosures of precision 144 bits verify
+one of these conditions in all 1,179,648 overlapping comparisons.
+The rescaling identities and the terminal gap of the preceding
+theorem are unchanged by the isometries. Strict positive costs and
+growth of the running scale give the same locally finite convex
+interpolants. This proves the claim for one fixed pair.
+\end{proof}

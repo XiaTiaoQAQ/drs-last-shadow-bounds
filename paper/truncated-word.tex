@@ -1,0 +1,34 @@
+\subsection{A twelve-dimensional expanding bridge}
+Let $H=2^k$ and $h=1+\rho^{k-1}$. The update of length $h$ immediately
+after output $y^H$ is the next step of the infinite silver sequence.
+\begin{theorem}\label{th:expanded-bridge}
+At $C=457/250$ there are two everywhere-finite convex functions on
+$\mathbb R^{12}$ with fixed point $0$ and $w^1=e_1$ for which
+\[
+ 1.0939495654 < \lVert w^{257}\rVert^2 < 1.0939495655 .
+\]
+The same $256$ residuals occur on an open neighborhood of this start.
+\end{theorem}
+\begin{proof}
+Use \texttt{expanded-bridge.json}. Its states start at $e_1$, and its
+last prescribed residual is $D_e=(9/10)W_e$. Read the earlier residuals
+from differences divided by the actual silver steps. The listed first
+slopes $P_i$ give $X_i=W_i-P_i$, $Y_i=X_i-D_i$, $Q_i=D_i-P_i$.
+The two support tables are $(X_i-P_i/L,P_i,A_i)$ and $(Y_i,Q_i,B_i)$.
+Use their affine maxima and the first Moreau envelope as in the
+interpolation lemma. The checker compares the squared norm of
+$W_e-hD_e$ directly to rational endpoints.
+For a table with rows $(z_i,p_i,v_i)$ put
+$c_i=\langle p_i,z_i\rangle-v_i$ and $r=10^{-20}$.
+For both tables the file satisfies
+\[
+ c_i>0,\qquad v_i>r\lVert p_i\rVert_1,\qquad
+ c_j+v_i-\langle p_j,z_i\rangle
+   > r\lVert p_i-p_j\rVert_1 \quad(i\ne j).
+\]
+There are $2\cdot256\cdot255=130560$ off-diagonal tests. For
+$\lVert\xi\rVert_\infty\le r$ the same plane is uniquely active at
+each translated row $z_i+\xi$. Induction in the two proximal
+inclusions gives the original residuals starting at $e_1+\xi$.
+All comparisons and schedule entries are in $\mathbb Q(\sqrt2)$.
+\end{proof}

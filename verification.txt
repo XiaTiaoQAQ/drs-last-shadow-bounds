@@ -1,0 +1,103 @@
+Silver DRS extensions | exact reproducibility record
+C = gamma L. Radius one. Every ratio uses the objective at the final second shadow.
+Four-query family 0 < t <= 1/5000: 96 strictly positive polynomials, 8 zero cross terms, two positive definite endpoint Grams. Maximum actual degree 4.
+Independent rational Bernstein interpolation on six exact nodes: PASS.
+Constructive bound C=1/10: fixed d=11811160075, every dyadic N >= 2147483648 violates.
+Constructive bound C=1/5000: fixed d=11811160075, every dyadic N >= 2147483648 violates.
+Constructive bound C=1/100000000: fixed d=387028092977163, every dyadic N >= 70368744177664 violates.
+Constructive bound C=2: fixed d=11811160075, every dyadic N >= 2147483648 violates.
+Exact products 1/100, 1/10, 1/4, 1/2: N=1073741824, 53 Bernoulli groups, ratio > 14933470044693.
+Active four-query block L=1/2: N=16384, ratio > 235296916 (160-bit dyadic lower recurrence).
+Active four-query block L=1/4: N=32768, ratio > 48635528 (160-bit dyadic lower recurrence).
+Active four-query block L=1/10: N=65536, ratio > 3804 (160-bit dyadic lower recurrence).
+Active four-query block L=1/100: N=1048576, ratio > 1163948759 (160-bit dyadic lower recurrence).
+Prior upper bounds, archived checker:
+N=2: exact objective coefficients, PSD rank 5, 16 interpolation multipliers, sharp bound [-1, 1, 4], principal block > 2^-32 I.
+N=4: exact objective coefficients, PSD rank 9, 46 interpolation multipliers, sharp bound [3, -2, 4], principal block > 2^-32 I.
+N=8: exact objective coefficients, PSD rank 17, 154 interpolation multipliers, sharp bound [-7, 5, 4], principal block > 2^-32 I.
+N=16: exact objective coefficients, PSD rank 33, 562 interpolation multipliers, sharp bound [17, -12, 4], principal block > 2^-32 I.
+N=32: exact objective coefficients, PSD rank 65, 2146 interpolation multipliers, sharp bound [-41, 29, 4], principal block > 2^-32 I.
+N=64: exact objective coefficients, PSD rank 129, 8386 interpolation multipliers, sharp bound [99, -70, 4], principal block > 2^-32 I.
+N=128: d=36, 127 updates, 33025 ordered row pairs plus origin. Gap (0.000579271079, 0.000579271080), ratio (1.107571151, 1.107571152).
+N=256: d=68, 255 updates, 131585 ordered row pairs plus origin. Gap (0.000642604084, 0.000642604085), ratio (2.966258228, 2.966258229).
+N=512: d=165, 511 updates, 525313 ordered row pairs plus origin. Gap (0.001907383778, 0.001907383779), ratio (21.255887567, 21.255887568).
+Compact N=128: d=10, all 33025 ordered support pairs plus origin. Gap (0.000526099208, 0.000526099209), ratio (1.005906088, 1.005906089).
+Compact N=256: d=12, all 131585 ordered support pairs plus origin. Gap (0.000286400420, 0.000286400421), ratio (1.322023346, 1.322023347).
+Compact N=512: d=12, all 525313 ordered support pairs plus origin. Gap (0.000156520914, 0.000156520915), ratio (1.744269298, 1.744269299).
+Fixed anchor ring: d=363, C=457/250, all dyadic N >= 4096 violate and gaps diverge; 9 adjacent seam depths checked directly.
+Signed private periods: fixed d=230, every dyadic N >= 4096 violates, objective gaps diverge. 1179648 overlapping comparisons and 0 exceptional discretizations.
+Canonical bridge 256, d=12: squared post-update radius (1.0939495654, 1.0939495655). Open set of starts, 130560 strict exposed-face comparisons.
+Fixed d=12, C=457/250: 32512 strict supports, 512 axial comparisons, 128 terminal zero-plane tests. All positive multiples of 128 have exact F=496153852377/5000000000000000000000. First violating dyadic on this pair N=33554432, ratio (1.472646427, 1.472646428). Every later dyadic violates. Post-dyadic objectives diverge, quadratic coefficient (0.00980339059, 0.00980339060). Independent integer replay agrees.
+Finite-dimensional bounded pre- and post-seam subsequences: exact shadow square and silver seam identities PASS.
+Fixed ring: d=1028, 257 sites, L=9/5, all dyadic N >= 2048 strictly violate; dyadic objective gaps tend to infinity.
+All-lag audit: 9 directly checked window scales, sufficient scale-ratio thresholds [482838, 72, 128312].
+Scalar constant-relaxation crossing proof: 9 positive monomials and both endpoint identities.
+constant N=8, lambda=8/5, smoothness cap=183/100: 154 nonnegative rational multipliers, exact flows, PSD rank 17.
+momentum N=8, lambda=1, smoothness cap=1: 154 nonnegative rational multipliers, exact flows, PSD rank 17.
+constant N=16, lambda=8/5, smoothness cap=183/100: 562 nonnegative rational multipliers, exact flows, PSD rank 33.
+momentum N=16, lambda=1, smoothness cap=1: 562 nonnegative rational multipliers, exact flows, PSD rank 33.
+constant N=32, lambda=8/5, smoothness cap=183/100: 2146 nonnegative rational multipliers, exact flows, PSD rank 65.
+momentum N=32, lambda=1, smoothness cap=1: 2146 nonnegative rational multipliers, exact flows, PSD rank 65.
+Algorithm 2 all N, arbitrary d, 0 < lambda <= 1, C <= lambda^10/10^7: symbolic graph identities, coefficient signs, uniform estimates and three independent rational Gram reconstructions PASS.
+Algorithm 2 all N and d: 2C <= lambda, C+lambda <= 2, lambda*(C+lambda) <= 2. Exact polynomial completion and four independent polarized full-Gram reconstructions PASS.
+Algorithm 2 all N and d, lambda=1, C<=1: 9 positive exact prefix pivots, short cases 2, 3, 4 replayed.
+Algorithm 2, lambda=1, all d, all N, entire original C interval: 23 positive prefix pivots, two length-two interpolation transfers, six positive Bernstein matrices, N=2..11 independently replayed. For N>=2 C<=183/100.
+Algorithm 2, Conjecture 5.1, all N and all d, 0 < C <= 2sqrt(2)-1, 0 < lambda <= golden ratio. Short-time analytic budget, 5 physical-time slices, Bernstein leaf counts [(4, 1), (4, 1), (5, 1), (4, 1), (5, 1)], exact initial and terminal balances. N=3..22: 127 short intervals. N=2: 2 intervals and extra golden-ratio null direction. N>=23: prefix/transition/half-line counts [(2, 210, 6), (8, 210, 6)]. Sharpness attained.
+Algorithm 3 momentum-counterexample.json, N=1600, lambda=1/64, ratio in ('2.19213505', '2.19213506'), 1247 nonnegative branches. Integer and independent dyadic replays agree.
+Algorithm 3 momentum-finite.json, N=1600, lambda=1/64, ratio in ('2.00313181', '2.00313182'), 1241 nonnegative branches. Integer and independent dyadic replays agree.
+Lean literals match the JSON inputs. Stored Lean 4.14.0 audit matches 5 source hashes and 23 axiom-free declarations.
+SHA-256 of exact certificate JSON files
+68bc5ec6fb1642d98041486b2919b549fc81b57304791c0a709f551d3d23f5a9 certificates/bounded-orbit.json
+5b02a360cad604df42d3ddff3c0df3bafb8c6c4e35b634335abe59057d5c22eb certificates/colored-ring.json
+8d0d8a85cd18847cc6d333deba41a2f1b222e2eb87b1fee3b5b3839abdf29335 certificates/compact-128.json
+8c44aaed585a14dd6f0072d5790343a95a358dcd46a0d440aa06304918715e4a certificates/compact-256.json
+1e751ba4c9f1c1ae27d9e9af3d15c870bf57f6a745be252268a7199e04b0b49f certificates/compact-512.json
+682de2bdf42c24821b00e50925a73752f6a0748fc151eeacc9ea5e34ed1b6085 certificates/constant-16.json
+9fca5102f3b1c12e6cbc933e12fb3f48dee8947539028feb0a69516d746503d7 certificates/constant-2.json
+933a1e7973df5c84afbed13b14176526a27166695f93639b77ad0b657651499d certificates/constant-3.json
+10a9c968e176081591e3b6135eb33422689142abeb5dac40a46e5450bc504414 certificates/constant-32.json
+24cbaf4994dfdf0b046202fbe1057118d2b9aa0c7619b794c9a9df44a0ba3e3f certificates/constant-4.json
+a695ee83741a26c7ee8a133a103de21fde765d9a1ad0007c5f87ed34a834e251 certificates/constant-8.json
+8b3c78a486a6e5e083cdf00bbf291770776ceb9b5db86e4deb9e7eef5a20f43a certificates/constant-adjacent.json
+8dcbdf7fa66e34f12228a79b1266924506b4fec0ef35361e91df9fcd8f275c15 certificates/constant-physical.json
+29cd55f932dcbfbf8bb0a1b5571461e1580f4c4ba1b26e0d1b92b038828d2858 certificates/constant-prefix.json
+346d60289c7598127614e7082f7023ca445cfe055514e1f6eb9b4d0e9014eeba certificates/constant-range-eighth.json
+e0e8ad48b8df0500b22072faa7a05a3a1f9e86a9ac0e162a9b472b24213b2b28 certificates/constant-range.json
+0537c39a58d113dc272d1e1dd7506800d29dcecddb5299af39fa17ffe23a9ac7 certificates/constant-short-range.json
+04a83664f1677f969c10e23de9cc929506e875b09efe6a36e4956b567b638194 certificates/constant-two.json
+5152d79dbb4e4e6a93d0460de17f52ec7d10def50f1012fffbac46cb761f77eb certificates/constant-underrelaxed.json
+20dcc9019c6bba8c2406dc010eb30843ba864592b9b5ba2b76b0968e0dc52457 certificates/constant-unit-full.json
+5e17af18667a4e97ef35f5ed86f169cac6a874165b2cc0e3655f9b35054d2f58 certificates/direct-10.json
+c4b5acfa8b1981ae27f122c0fa90a605f36af6de07807920d18de8847a40b344 certificates/direct-100.json
+2df5446b032db2bdef3e243e172e2eafff2e9985ce54cbbf6c83b6890edccfdc certificates/direct-2.json
+c0d753a955f07ea534a8069b186bc53e01af4b1e94a8383fb926df3c6af633f6 certificates/direct-4.json
+6f87be1c830619fe965729dbc8be36ad210378189dba97bd4316f4f4ac020d3d certificates/expanded-bridge.json
+6da531550cff791f12b0290765eff8e866b6b16756953a5dfea75e1be36d151c certificates/fixed-anchor.json
+149f928dc2f1ae54322af3754f720c08071cb9df3210a877889ccfd05fcb424b certificates/fixed-ring.json
+14cbc03619fbe53be777d67ee48507c70b0b47b44b290d3ddcb259f4ffcdaeb6 certificates/fixed-twelve.json
+b6c109204d23411ce943f7f56317dd1f10e4de8787b9d9fa92755b601a502dbb certificates/horizon-128.json
+cacdccfd28f3b43996f3123eb28e51040de34689ecc498a9d97548704a6d10da certificates/horizon-256.json
+e071b5f907873f694121864528c3676f5765bf07d9571a9b772f807e0075b588 certificates/horizon-512.json
+388a4620315dae987dc2ba791e107b67bd82421e026726b90884736b88ce9897 certificates/momentum-16.json
+595d0cc13ed3031c7bea05fc0d56fe1655921ded980867597aedc0078200d8da certificates/momentum-32.json
+92ed6030b77839e4cfe9c2265b724411a1c60beaeb98b7d2215a0d9ce01089dc certificates/momentum-8.json
+cb6c4e799f794bc46fdb055ac9f36bac48ae783cbae6c7349c693489bd313bac certificates/momentum-counterexample.json
+45c741912e804ab7e21d5b99793c3c5a44302639d212d688545e1b9c9495cba5 certificates/momentum-finite.json
+3f363ca1ad55a935e041ba73c0ab94b81e22a3c86370b51849a46eb02919bea4 certificates/period-bounds.json
+20540f4d2256de8d80cc6f90da4dc5637e895806737a698af7a9dfb02a8b270c certificates/scalar-constant.json
+51a04e1f7fb99a9646058791eae3c5751597813f7364f5cb3758dc1bf0a4cdf9 certificates/small-products.json
+0adf23fb38d7ba7740bbbdea94f0da780bfe0604325374b7f8fc654a34ffa57d certificates/unit-10.json
+d3e5f89094431438a54bc4248e994afc397abd82c4c53ee9775f8d9f1e43da0a certificates/unit-11.json
+6a93ba135c926d78a28e17a4e83456f0cda4451966ae36a315935e36b01f62dd certificates/unit-5.json
+5ae14ce927d208f7ee32244191306e8fcbcbad3506b26c5f2023c1a37532c5ac certificates/unit-6.json
+b1b6c35134a0484ddc3a3b2c9893e29183adda6cc61a4f611190c39c62a4afdc certificates/unit-7.json
+1eac7992742b85c08ac1c3e531a8cfab9a26f5e9f8a2ed2f6c652434db8d5501 certificates/unit-8.json
+3a05abe4bd8693e7f30337439ddc4ebf8a9911ae6d9d86c6a567bf4558356c94 certificates/unit-9.json
+3c7dc3dc2206310a75c7628dabc963b1024d4f1446caf339b55448f943fb9442 certificates/universal.json
+f763b656e141710d8d6b4e8dbc7347f2b7f7725281d5462e11c98a529df8fff7 prior/certificates/level-1.json
+b0f9b9e55d983116ca31320bdce5ff2e8486f6d63c303ced089e72398655580e prior/certificates/level-2.json
+e6e812db4273949d0d6fa30db1b26c239c060d35bdf3de11fb869adc0b02ba93 prior/certificates/level-3.json
+d71402a67cb199bb21882b40079a56265a9a4fa896e4323f37567da015d705fb prior/certificates/level-4.json
+02df82e7f24afe6a485b66af06e9b85e3d8d36420be3ccee2338b5844e2efa19 prior/certificates/level-5.json
+851ce03879a8385128a26e619cac201dc2f65dd7df60b71c5983f7282a72cc5d prior/certificates/level-6.json
+PASS

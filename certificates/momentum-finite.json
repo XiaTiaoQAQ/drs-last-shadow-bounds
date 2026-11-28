@@ -1,0 +1,22 @@
+{
+  "axis": [
+    3,
+    4
+  ],
+  "envelope_curvatures": [
+    "1/16",
+    "1/2"
+  ],
+  "lambda": "1/64",
+  "start": [
+    1,
+    0
+  ],
+  "queries": 1600,
+  "nonnegative_branches": 1241,
+  "ratio_interval": [
+    "2.00313181",
+    "2.00313182"
+  ],
+  "vertical_quadratic": 63
+}

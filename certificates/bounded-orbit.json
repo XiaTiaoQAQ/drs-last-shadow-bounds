@@ -1,0 +1,8 @@
+{
+  "coordinate_order": ["x-y", "gamma*(grad_f(x)-grad_f(y))"],
+  "subgradient": [1, -1],
+  "reflected_input": [-1, 2],
+  "cocoercivity_multiplier": 2,
+  "rho": [1, 1, 1],
+  "original_C_max": [-1, 2, 1]
+}

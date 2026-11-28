@@ -1,0 +1,38 @@
+[
+  {
+    "product": "1/10",
+    "active_parameter": "1/5000",
+    "group_size": 5000000,
+    "cross_threshold": 169852813742385704,
+    "period": 1073741825,
+    "dimension": 11811160075,
+    "all_dyadic_from": 2147483648
+  },
+  {
+    "product": "1/5000",
+    "active_parameter": "1/5000",
+    "group_size": 5000000,
+    "cross_threshold": 169852813742385704,
+    "period": 1073741825,
+    "dimension": 11811160075,
+    "all_dyadic_from": 2147483648
+  },
+  {
+    "product": "1/100000000",
+    "active_parameter": "1/100000000",
+    "group_size": 100000000000,
+    "cross_threshold": 67941125496954281171240531,
+    "period": 35184372088833,
+    "dimension": 387028092977163,
+    "all_dyadic_from": 70368744177664
+  },
+  {
+    "product": "2",
+    "active_parameter": "1/5000",
+    "group_size": 5000000,
+    "cross_threshold": 169852813742385704,
+    "period": 1073741825,
+    "dimension": 11811160075,
+    "all_dyadic_from": 2147483648
+  }
+]

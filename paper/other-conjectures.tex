@@ -1,0 +1,63 @@
+\section{The constant-relaxation and momentum bounds}
+For positive results at a general fixed point translate the minimizer to zero. With $p^\star=\nabla f(x^\star)$, replace the terms by $\gamma[f(x^\star+z)-f(x^\star)-\ip{p^\star}z]$ and $\gamma[g(x^\star+z)-g(x^\star)+\ip{p^\star}z]$. Both optimal slopes are zero, the states are translated by $w^\star=x^\star+\gamma p^\star$, and the gap is multiplied by $\gamma$. This affine change also preserves Algorithm 3 because its momentum involves differences.
+
+\begin{theorem}\label{th:scalar}
+In dimension one, and for functions jointly separable in a common orthonormal basis, Conjecture 5.1 holds sharply for every $N\ge1$, $0<\gamma L\le2$ and $0<\lambda\le (1+\sqrt5)/2$.
+\end{theorem}
+\begin{proof}
+In centered unit normalization put $d(w)=x(w)-y(w)$ and $P(w)=\int_0^w d(z)\,dz$. Both reflected proximal maps are nonexpansive; therefore $d=(I-R_g R_f)/2$ is nondecreasing and $1$-Lipschitz on the line. Also $d(0)=0$. We recall the pointwise inequality from the scalar argument in \cite{W}, with its proof to specify the smoothness restriction. Write $a=x'(w)$, $b=y'(w)$ at a common differentiability point. Then $1/3\le a\le1$ and $b$ is between $0$ and $2a-1$ in either order. Write $f'(x)-f'(y)=\ell d$, $0\le\ell\le2$. The subgradient $d-f'(x)$ at $y$ is locally bounded and continuous along this trajectory. The two supporting inequalities show that $g(y(w))$ is locally Lipschitz and has derivative $(d-f'(x))b$ almost everywhere. Consequently
+\[
+ [P-d^2/2-F(y)]'=d(1-a+\ell b).
+\]
+The bracketed factor on the right is nonnegative. If $b<0$, it is at least $1-a+2(2a-1)=3a-1$. Since $d$ has the sign of $w$ whenever it is nonzero, integration yields $F(y)\le P(w)-d(w)^2/2$. On either side of zero, monotonicity and Lipschitz continuity bound the magnitude of the integrand between zero and $w$ by $\min(|z|,|d(w)|)$. Therefore
+\[
+ F(y(w))\le |d(w)|\,[|w|-|d(w)|].
+\]
+
+Use strong induction on the number of queries. If all states have the same weak sign until the output, their magnitudes decrease and their residual magnitudes decrease. With $D=|d(w^N)|$ the preceding estimate is at most $D[|w^1|-(1+(N-1)\lambda)D]$. Maximizing this quadratic gives the claimed bound, including $N=1$. Any zero state is a fixed point.
+
+If the first strict sign crossing is the update after query $j<N$, then $\lambda>1$, and with $d_j=|d(w^j)|$,
+\[
+ |w^{j+1}|=\lambda d_j-|w^j|\le(\lambda-1)d_j,\qquad
+ |w^1|\ge[1+(j-1)\lambda]d_j.
+\]
+Apply the induction hypothesis to the remaining $N-j$ queries. With $A=(j-1)\lambda$, $B=(N-j-1)\lambda$ the required comparison is
+\[
+ (\lambda-1)^2(1+\lambda+A+B)\le(1+A)^2(1+B).
+\]
+Here $1+\lambda+A+B\le(1+\lambda)(1+A)^2(1+B)$ by nonnegative coefficients, while $(\lambda-1)^2(1+\lambda)-1=\lambda(\lambda^2-\lambda-1)\le0$. The finite polynomial certificates are in \texttt{scalar-constant.json}. Summing coordinate bounds proves the separable case. Equality is obtained at unit initial radius with $f=0$ and $g(z)=|z|/[2(1+(N-1)\lambda)]$. All shadows lie on the positive half-line. Choosing $f(z)=L\max(0,-z)^2/2$ also attains equality with least smoothness constant $L$.
+\end{proof}
+
+\begin{theorem}\label{th:dual}
+In arbitrary finite dimension and for $N\in\{8,16,32\}$, the bound of Conjecture 5.1 is sharp at $\lambda=8/5$ throughout its proposed smoothness range. The bound of Conjecture 5.7 is sharp at $\lambda=1$ throughout $0<\gamma L\le1$ at these same horizons.
+\end{theorem}
+\begin{proof}
+Use the centered normalization. Set $s=1+(N-1)\lambda$ for constant relaxation, and $s=1+(N^2+7N-8)\lambda/8$ for momentum. Both claims become $F(y^N)\le\norm{w^1}^2/(4s)$. In the second case initialize $u^1=w^1$, use $u^{i+1}=w^i-\lambda(p_i+q_i)$ and $w^{i+1}=u^{i+1}+i(u^{i+1}-u^i)/(i+3)$. Here $p_i=w^i-x^i$, $q_i=2x^i-w^i-y^i$. Use the Gram basis $w^1,p_1,q_1,\ldots,p_N,q_N,\nabla f(y^N)$. The smooth samples are at zero, all $x^i$, and $y^N$; the second samples are at zero and all $y^i$.
+
+For each ordered pair of samples of the same function use the elementary inequality
+\[
+ v_i-v_j\ \ge\ \ip{p_j}{z_i-z_j}
+ +\frac{1}{2L}\norm{p_i-p_j}^2
+\]
+for the smooth table, omitting the squared term for the convex table. The smooth inequality follows by applying the smooth upper model to the convex function $f-\ip{p_j}{\cdot}$ at $z_i$ with a step of $1/L$, and using its minimum at $z_j$. The corresponding symmetric Gram coefficient matrix on the right is $M_{ij}$. The rational weights in the six files \texttt{constant-}$N$ and \texttt{momentum-}$N$ are nonnegative. The left sides sum to $-F(y^N)$, and
+\[
+ S=e_0e_0^\top/(4s)+\sum_{ij}\omega_{ij} M_{ij}\succeq0 .
+\]
+For the constant case the files use the larger cap $183/100>2\sqrt2-1$; for momentum they use $1$. The verifier computes the exact flows, checks $Sv=0$ with $v=(2s,0,1,\ldots,0,1,0)$, and verifies positive rational Schur pivots on the coordinates after the first. These coordinates together with $v$ span the full space, proving the claim about $S$. The source-zero nonsmooth inequalities are assigned weight zero. Pairing $S$ with any actual Gram matrix proves the upper bound.
+
+For sharpness take unit start, $f=0$, $g(z)=|z|/(2s)$ and $d=1/(2s)$. All queries have residual $d$ and the last shadow is $1/2$. For constant relaxation $w^i=1-(i-1)\lambda d$. For momentum, substitution in the stated initialization and recurrence gives $w^i=1-(i^2+7i-8)\lambda d/8$ ($i\ge1$). These states all exceed $d$. Therefore $F(y^N)=1/(4s)$ as required.
+\end{proof}
+
+\input{constant-uniform}
+
+\input{constant-adjacent}
+
+\input{constant-prefix}
+
+\input{constant-transfer}
+
+\input{constant-range}
+
+\input{constant-complete}
+
+\input{momentum-counterexample}

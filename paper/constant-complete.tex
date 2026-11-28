@@ -1,0 +1,64 @@
+\subsection{The complete constant-relaxation bound}
+\begin{theorem}\label{th:complete}
+For every pair of functions satisfying Assumption 5, every $N\ge1$, $0<\lambda\le(1+\sqrt5)/2$, and $0<\gamma L\le2\sqrt2-1$, Algorithm 2 satisfies
+\[
+ f(y^N)+g(y^N)-\min(f+g)
+ \ \le\ \frac{\|w^1-w^\star\|^2}{4\gamma[1+(N-1)\lambda]} .
+\]
+The constant is sharp for every such choice of parameters.
+\end{theorem}
+Use the centered unit normalization, $n=N$, $m=n-1$, $l=\lambda$, $s=1+ml$, $D=d_n$, $P=p_n$, and $t=\nabla f(y_n)$. All scalar formulas below are applied in each spatial coordinate. The height part of the weighted interpolation inequalities equals $-F(y_n)$ in their target-minus-source convention. We prove nonnegativity of the right-hand-side sum $S$ after adding the initial radius term. At one query Theorem~\ref{th:unit} applies independently of $l$. Assume $m\ge1$.
+
+\paragraph{Short total relaxation.}
+Suppose $h=ml\le3/5$ and take $c=2\sqrt2-1$. For each $i<n$, put both arrows between queries $i$ and $n$ with weight $1/(n-i)$ in each table, pairing two smooth $x$ points or two nonsmooth $y$ points. Add $x_n\to0$ and $y_n\to0$ of weight one in their respective tables. In the smooth table also add $0\to x_n$, $y_n\to0$, $y_n\to x_n$ of weights $e,e,se$, where $e=1/(s+1)$. These flows give the required objective outputs. At the affine equality path of Theorem~\ref{th:adjacent}, each symmetric pair creates outgoing moment $l$ at its earlier source and $-l$ at its later source. The three terminal moments agree with Theorem~\ref{th:adjacent}. Thus one may subtract the equality direction and take $w_1=0$.
+
+Write $a_i=d_i-D$, $b_i=p_i-P$, $V=\sum_{i<n}a_i$. A matched pair of equal symmetric cycles from $i$ to $n$ contributes
+\[
+ \big[a_i^2+b_i^2/c-l a_i((n-i)D+\textstyle\sum_{j=i}^{n-1}a_j)\big]/(n-i).
+\]
+The endpoint terms before substituting $w_n=-hD-lV$ are
+$-(D+et)w_n+D^2+Dt+[2P^2+2e(c-s)Pt+t^2]/(2c)$. Adding the cycles yields
+\[
+ S=sD^2+2seDt+[2P^2+2e(c-s)Pt+t^2]/(2c)+el tV+
+ \sum_{i<n}\frac{a_i^2+b_i^2/c-l a_i\sum_{j=i}^{n-1}a_j}{n-i}.
+\]
+Put $J_a=\sum_{i<n}a_i^2/(n-i)$. In reverse time indices $j=1,\ldots,m$ scale each $a$ by $1/\sqrt j$. The triangular cross term then has diagonal coefficients one and off-diagonal symmetric entries of magnitude $\sqrt{k/j}/2\le1/2$ for $k<j$. Hence it is at most $(m+1)J_a/2$ by $2|xy|\le x^2+y^2$. Also $V^2\le m(m+1)J_a/2$. Minimizing the displayed endpoint quadratic separately in $D,P$ leaves $e^2t^2\Pi(s)/(4c)$, with
+\[
+ \Pi(s)=s^2+(4-2c)s+2-c^2=h(h+6-2c).
+\]
+The equality uses $c^2+2c=7$. Completing the square between $t$ and $V$ now suffices provided $(2-h-l)(h+6-2c)\ge c(h+l)$. Since $l\le h$ and $c<183/100$, it suffices to check $(2-2h)(h+6-2c')-2c'h\ge0$ with $c'=183/100$. This concave quadratic is positive at $0$ and equals $39/250$ at $3/5$. This proves the short-total-relaxation case.
+
+\paragraph{Small individual relaxation.}
+Take $0<l\le1/8$, write $q=1/s$, and consider $0<q\le33/50$. Use the rational upper smoothness cap $c=183/100$ throughout this part. Let $H=2s$. Start with the weights in Theorem~\ref{th:adjacent} scaled by $H$. Replace both symmetric adjacent cycle weights by $i[(i-1)l+\theta]$. The rational $0<\theta<1$ is fixed for each interval of $q$. Keep the additional backward weight $il$. For every $i<n$ take the following corrections:
+\begin{itemize}
+\item In the nonsmooth table add $\delta_i=(1-\theta)l/[2s-(i-1)l-1]$ to $i\to0$ and $n\to i$, and remove $\delta_i$ from $n\to0$.
+\item In the smooth table divert $\theta l/s$ of $x_i\to0$ to $x_i\to y_n$, and add the same amount at $y_n\to0$. At the end also add the symmetric pair $x_n\leftrightarrow y_n$ with weight $ml\theta$ in each direction.
+\end{itemize}
+The original nonsmooth terminal weight is $s+1$, and $\sum_i\delta_i\le (1-\theta)ml/s<1$. The smooth interior origin weight is $l$. Thus all total weights are nonnegative. The changes preserve the balances. The changes to the adjacent moments at each interior node are $+\theta l$ in the smooth table and $-(1-\theta)l$ in the nonsmooth table. The diversions cancel these. In the smooth table the last symmetric pair contributes $+ml\theta$ at $x_n$ and $-ml\theta$ at $y_n$ since their axial positions differ by one. This restores the terminal source moments as well. We may therefore take $w_1=0$.
+
+Set $b=lq$, $\tau=(i-1)b$, $T=\tau+b$, $e_i=b\sum_{j<i}d_j$, $A=e_n$, $r=2/(1+q)$. The state is $(e_i,d_i,p_i,A,D,P,t)$, with constant last four coordinates and first three updates $(e,d,p)\mapsto(e+bd,d+bU,p+bV)$, where $U=(d_{i+1}-d_i)/b$, $V=(p_{i+1}-p_i)/b$. The exact decomposition is $2S=\sum_{i<n} b\mathcal L_i+\mathcal B$, where
+\begin{align*}
+\mathcal L_i={}&p^2/(2c)+(1-\theta)d^2/2+T(dV-pU)\\
+&+T[\tau(1-l/2)+q(\theta+l(1-\theta-l)/2)]U^2
+ +T[\tau+q(\theta+l/2)]V^2/c\\
+&+(1-\theta)(d-p-D+P)[q(d+p)+e]/(2-\tau-q)
+ -\theta(p-t)[A+q(P+D+t/c)],\\
+\mathcal B={}&[A+(1+q)D+qrt]^2/(2q)\\
+&+[(3+q)P^2+2r(cq-1)Pt+(2-cqr^2)t^2]/(2c)
+ -(1-\theta)(1-q)D^2/2\\
+&+\theta(1-q)[(t-P)D+(P-t)^2/c].
+\end{align*}
+For the expansion, in the $H$-scaled sum subtract $(1-\theta)i$ times the nonsmooth adjacent cycle and add $\theta i$ times the smooth cycle. Their expansions are respectively $l d(\Delta d-\Delta p)+(\Delta d)^2-(\Delta p)^2$ and $ld\Delta p+(1+1/c)(\Delta p)^2$. Sum the remaining term in $id\Delta d$ using $2d\Delta d=(d+\Delta d)^2-d^2-(\Delta d)^2$. The nonsmooth diversion adds $\delta_i(D-P-d+p)y_i$. The smooth diversion adds $(\theta l/s)(p-t)(y_n-t/c)$. The final smooth cycle gives the last line of $\mathcal B$ after dividing by $s$. These identities give the displayed formulas.
+
+The file \texttt{constant-physical.json} contains five rational matrix polynomials, one on each consecutive interval $[q_-,q_+]$ partitioning $[0,33/50]$. With $z=(e,d,p,A,D,P,t)$ let
+\[
+ W(\tau,z)=z^\top[H_0(q)+\tau H_1(\tau,q)]z .
+\]
+The stored pairs $(i,j)$ multiply $[(2q-q_+-q_-)/(q_+-q_-)]^j$. For $i=-1$ their coefficients contribute to $H_0$, and for $i\ge0$ they contribute to $H_1$ with the additional factor $[\tau/(1-q_-)]^i$. $H_0$ has entries only in the first row and column incident to coordinates $e,A,D,P,t$. Hence $W(0,z_1)=0$. The following two inequalities are certified over the whole box:
+\[
+ \mathcal L_i+[W(T,z_{i+1})-W(\tau,z_i)]/b\ \ge0,\qquad
+ \mathcal B-W(1-q,(A,D,P,A,D,P,t))\ \ge0 .
+\]
+For exact verification take $q=q_-+(q_+-q_-)u$, $l=v/8$, $\tau=x(1-q-lq)$ with $u,v,x\in[0,1]$. In the first form use coordinates $(z,TU,TV)$ and clear the positive denominator by multiplying by $T(2-\tau-q)$. The finite difference of $\tau^{i+1}$ divided by $b$ is expanded by the binomial theorem. The resulting nine-dimensional matrix is polynomial with coordinate degrees at most $(9,7,6)$. In the second replace $A$ by $a-(1+q)D-qrt$ and multiply by $q(1+q)^2$, obtaining a four-dimensional univariate matrix polynomial. The two substitutions are nonsingular for the actual $q,b>0$. The code \texttt{constant\_physical.py} constructs these matrices. The independent polarization checks use the unscaled difference quotient. The standard-library routine \texttt{bernstein\_box.py} converts the exact coefficients to tensor Bernstein form and divides dyadically until all control matrices are positive semidefinite. Its fraction-free Schur test admits an exactly zero pivot only with zero residual row. Nonnegativity of tensor Bernstein basis functions proves the two inequalities. Telescoping and the initial condition give $2S\ge0$.
+
+If $q>33/50$ then $h<17/33<3/5$ and the first part applies. For $l\ge1/8$ apply Theorem~\ref{th:moderate}. These cases exhaust the range. Sharpness is attained by the one-dimensional absolute-value example of Theorem~\ref{th:scalar}. This proves Theorem~\ref{th:complete}.

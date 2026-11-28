@@ -1,0 +1,20 @@
+\subsection{Unit relaxation and unit normalized smoothness}
+\begin{theorem}\label{th:prefix}
+At $\lambda=1$ and $0<\gamma L\le1$, the sharp bound of Conjecture 5.1 holds in every finite dimension for every $N\ge1$.
+\end{theorem}
+\begin{proof}
+It suffices to take the cap $C=1$. For $N=1$ the empty-sum formula in Theorem~\ref{th:adjacent} gives the bound directly. The files \texttt{constant-2.json}, \texttt{constant-3.json} and \texttt{constant-4.json} certify the next three horizons by the dual computation in Theorem~\ref{th:dual}, at the larger cap $183/100$.
+
+Suppose $N\ge5$ and use the notation of Theorem~\ref{th:adjacent}. In the first five queries replace the internal weights, multiplied by $H$, by the two arrays in \texttt{constant-prefix.json}. Their order is lexicographic in (source, target), omitting the diagonal. All entries are nonnegative. For each table the difference $E$ from the old array satisfies
+\[
+ \sum_j(E_{ij}-E_{ji})=0,\qquad \sum_j(j-i)E_{ij}=0.
+\]
+The first condition preserves the cancellation of function values. The second preserves all the source moments along the affine equality trajectory. Consequently $w_1=0$ may still be used after removing the same null direction. The changes involve only positions within the first five queries. On adding a common $d$ to their residuals, position differences in both tables change by $-(j-i)d$, and their products with the source slopes sum to zero by the source moments. The nonsmooth slopes additionally change by $d$; the resulting sum against position differences is zero by the circulation identity. Thus the correction depends on the residuals only through their four successive differences.
+
+Set $u_i=d_{i+1}-d_i$ and $v_i=p_{i+1}-p_i$. The original first four summands of $HS$ before completing the squares are
+\[
+ \sum_{i=1}^4\bigl[\|p_i\|^2/2-i\langle p_i,u_i\rangle
+       +i^2\|u_i\|^2/2+i(i-3/2)\|v_i\|^2\bigr].
+\]
+Add the interpolation correction $\sum_{a,i,j} E^a_{ij}M^a_{ij}$ to this expression. Here $M^a_{ij}$ uses its source slope at $i$, including the smooth square when $a=f$. For scalar inputs this is a quadratic form on $p_1,\ldots,p_5,u_1,\ldots,u_4$. The standard-library checker \texttt{constant\_prefix.py} reconstructs it by polarization, tests each circulation and source moment, and proves all nine rational Schur pivots positive. In each coordinate the corrected prefix is therefore nonnegative. For $i\ge5$ the three terms in the completed sum of Theorem~\ref{th:adjacent} have nonnegative coefficients: the middle coefficient is zero and the last is $i(i-3/2)$. Its boundary form is positive for $C=1$, as proved there. The equality construction in Theorem~\ref{th:scalar} proves sharpness.
+\end{proof}

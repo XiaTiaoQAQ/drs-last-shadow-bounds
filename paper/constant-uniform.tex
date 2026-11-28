@@ -1,0 +1,158 @@
+\subsection{An all-horizon bound for general functions under small proximal scaling}
+\begin{theorem}\label{th:constant-uniform}
+In every finite dimension, Conjecture 5.1 holds for every $N\ge1$ when
+$0<\lambda\le1$ and $0<\gamma L\le 10^{-7}\lambda^{10}$.
+The constant in the conjectured objective bound is attained.
+\end{theorem}
+\begin{proof}
+Use the centered unit normalization and write $l=\lambda$, $C=\gamma L$,
+$s=1+(N-1)l$. The one-query case follows from the one-query squared-norm
+identity of \cite{W}, valid up to $2\sqrt2-1$. Assume $N\ge2$.
+Write $d_i=x^i-y^i$, $p_i=w^i-x^i$, $q_i=d_i-p_i$,
+and $t=\nabla f(y^N)$. Define
+\[
+ T_0=0,\quad T_i=il\ (1\le i<N),\quad T_N=s,\qquad
+ X_i=2s-(i-1)l,\quad Y_i=X_i-1.
+\]
+Put $A_0=B_0=0$, $A_i=T_i/Y_i$, $B_i=T_i/X_i$,
+$\alpha_i=A_i-A_{i-1}$, $\beta_i=B_i-B_{i-1}$ and $e=1/(s+1)$.
+Then $A_N=1$, $B_N=se$.
+
+For each table, an arrow $i\to j$ uses the supporting inequality with
+slope at $i$ evaluated at $j$, including $\|p_i-p_j\|^2/(2C)$ in
+the smooth table. In the $g$ table use $i\to0$ with weight $\alpha_i$
+and $i\to i-1$ with weight $A_{i-1}$ for $i\ge2$ in the latter case.
+In the $f$ table do the same on $x^i$ with $\beta_i,B_{i-1}$.
+Add both arrows between $0$ and $x^N$ with weight $e$, and the arrows
+$y^N\to0$, $y^N\to x^N$ with weights $e,B_N$.
+All weights are nonnegative. Their value differences telescope to $-F(y^N)$.
+Let $S$ be the sum of their right-hand-side quadratic forms plus
+$\|w^1\|^2/(4s)$. It suffices to prove $S\ge0$ on formal vector inputs.
+
+The Gram form has the null direction $w^1=2s$, $d_i=1$, $p_i=t=0$.
+Indeed the positions there are $X_i,Y_i$. For $U=A,B$ and $Z=Y,X$,
+respectively, $(U_i-U_{i-1})Z_i-lU_{i-1}=T_i-T_{i-1}$. The derivative
+from varying positions in the $g$ table is $-\delta y^N$, since all its
+source slopes are one. This cancels the derivative $\delta w^1$ of
+the initial square and the slope derivatives in $d_i$ by the preceding
+identity. The $p_i$ slope derivatives of the two tables cancel each other.
+At $i=N$ the remaining coefficient is $1-eX_N=0$. The last gradient
+has coefficient $B_N-eY_N=0$. Thus subtraction of a multiple of the
+null direction permits setting $w^1=0$ in each coordinate.
+
+Use $U_i=\sum_{j\le i}d_j$ and $U_0=0$. Write $S=S_g+P/(2C)+E+M$,
+where $S_g$ is the form with $p_i=t=0$,
+\[
+ P=\sum_i\beta_i\|p_i\|^2+
+    \sum_{i=2}^N B_{i-1}\|p_i-p_{i-1}\|^2+
+    e(2\|p_N\|^2+\|t\|^2)+B_N\|t-p_N\|^2.
+\]
+Set $\delta_i=A_i-B_i$, $D_i=lB_i+(1-l)A_i$ for $0<i<N$,
+$D_N=B_N$, $D_0=0$, $p_0=0$, $p_{N+1}=t$. Direct expansion gives
+\begin{align*}
+ E={}&-\sum_i(\delta_i-\delta_{i-1})\|p_i\|^2
+ -\sum_{i=2}^N\delta_{i-1}\langle p_i,p_i-p_{i-1}\rangle
+ + e(\|p_N\|^2+\langle t,p_N\rangle),\\
+ M={}&-l\sum_i(\delta_i-\delta_{i-1})\langle p_i,U_{i-1}\rangle
+ +\sum_i\langle d_i,D_i p_{i+1}-A_{i-1}p_{i-1}\rangle\\
+ &+e\big[l\langle p_N,U_{N-1}\rangle+
+               \langle t,lU_{N-1}+d_N\rangle\big].
+\end{align*}
+Here $x^i=-lU_{i-1}-p_i$ and $y^i=-lU_{i-1}-p_i-d_i$ after the
+null-direction reduction.
+
+The diagonal entries of $S_g$ are $A_i$. For $i<j$, the off-diagonal
+entry is $l\alpha_j/2+(l-1)A_i\mathbf1_{j=i+1}/2$. It follows that
+\begin{align*}
+ S_g={}&\frac{l}{2\alpha_1}\left\|\sum_i\alpha_i d_i\right\|^2
+    +\frac12\sum_i\alpha_i\|d_i\|^2+
+      \sum_{i<j} h_{ij}\|d_i-d_j\|^2,\\
+ h_{ij}={}&\frac{l\alpha_j}2\left(\frac{\alpha_i}{\alpha_1}-1\right)
+          +\frac{1-l}2A_i\mathbf1_{j=i+1}.
+\end{align*}
+For the diagonal identity subtract the displayed rank-one matrix
+from $S_g$. Its row sums are $\alpha_i/2$.
+In an interior row substitute $v=1+(2N-1)l$,
+$A_i=il/(v-il)$, $\alpha_i=vl/[(v-il)(v-(i-1)l)]$.
+In the last row the doubled sum is $1+l-Nl\alpha_N=\alpha_N$,
+since $\alpha_N=(1+l)/(1+Nl)$. Every $h_{ij}$ is nonnegative.
+
+We give numerical constants for the uniform estimates. The weight formulas
+and $Nl\le s\le N$ give
+\[
+ \frac{l}{3N}\le\alpha_i,\beta_i\le\frac{3}{lN},\qquad
+ \frac{il}{3N}\le B_i\le A_i\le i/N,\qquad
+ 0\le\delta_i\le\min\{B_i,1/(lN)\}.
+\]
+Also $0\le\delta_i-\delta_{i-1}\le3/(l^2N^2)$:
+$\delta_i=T_i/[Y_i(Y_i+1)]$, $T_i-T_{i-1}\le1$,
+and the derivative magnitude of $1/[y(y+1)]$ is at most $2/y^3$ for $y>0$.
+Use $Y_i\ge s$, $T_{i-1}\le s$.
+The interior formula gives $\alpha_i/\alpha_1-1\ge(i-1)l/(2N)$
+for $i<N$, which suffices in every edge $i<j$.
+Finally $|D_i-A_{i-1}|, |D_{i-1}-A_i|\le4/(lN)$.
+
+Let $J=\{\lfloor N/2\rfloor+1,\ldots,N\}$, $m$ be the average of
+the $d_j$ over $J$, $u_i=d_i-m$, and $V=\sum(i/N)\|u_i\|^2$.
+For $i\ge2$, $j\in J$, $i\ne j$, the edge between them weighs at least
+$l^3(i-1)/(24N^2)$, since $\min(i,j)-1\ge(i-1)/2$.
+The directed sum counts each edge at most twice and $|J|\ge N/2$.
+Jensen's inequality bounds $\sum_{i\ge2}(i/N)\|u_i\|^2$ by $192S_g/l^3$.
+The diagonal term in $S_g$ gives
+$\|d_1\|^2/N\le6S_g/l$, $\|m\|^2\le12S_g/l$.
+It follows that $V\le225S_g/l^3$.
+Since $\sum\alpha_i=1$, decompose
+$m=\sum\alpha_i d_i-\sum\alpha_i u_i$. Write
+$H_N=\sum_{i=1}^N1/i\le2\sqrt N$, by comparison with the integral
+of $x^{-1/2}$. Cauchy--Schwarz and the rank-one term give
+\[
+ \|m\|\le\sqrt{6S_g/(l^2N)}+(3/l)\sqrt{H_NV/N}
+          \le 70l^{-3}N^{-1/4}\sqrt{S_g}.
+\]
+Bounding $U_i/N$ by $\|m\|+\sqrt{H_NV/N}$ gives the uniform
+bound $92l^{-3}N^{-1/4}\sqrt{S_g}$ for $\|U_i\|/N$.
+It also bounds $\|lU_{N-1}+d_N\|/N$, by convexity from
+$U_N$ and $d_N$, with $\|d_N\|^2\le6NS_g/l$.
+
+The terminal slope satisfies $\|p_N\|\le5l^{-1}N^{1/4}\sqrt P$.
+Indeed $\sum_i\|p_i\|^2\le3NP/l$ and $B_{i-1}\ge l/6$
+on edges within the last $r=\lfloor\sqrt N\rfloor$ positions.
+Averaging $\|p_N\|^2\le2\|p_j\|^2+
+2r\sum_{h=j+1}^N\|p_h-p_{h-1}\|^2$ on this window gives
+$(6N/r+12r)P/l\le24\sqrt N P/l$. Also
+$\|t-p_N\|\le\sqrt{2P}$, hence $\|t\|\le7l^{-1}N^{1/4}\sqrt P$.
+
+For completeness, bound the mixed terms with these estimates.
+Replacing $d_i$ by $u_i$ in the middle sum defining $M$, use
+\[
+ D_i(p_{i+1}-p_i)+A_{i-1}(p_i-p_{i-1})+
+ (D_i-A_{i-1})p_i .
+\]
+The two difference contributions are each at most $\sqrt{2VP}$,
+using $D_i\le i/N$, $D_i\le2B_i$, $A_{i-1}\le2B_{i-1}$.
+The last contribution is at most $(4/l)\sqrt{3/l}\sqrt{VP}$.
+Their total is at most $150l^{-4}\sqrt{S_gP}$.
+For the part with $d_i=m$, sum the coefficients of the $p_i$ first.
+The norm is at most $(4/(lN))\sum\|p_i\|+\|p_N\|+\|t\|
+\le20l^{-2}N^{1/4}\sqrt P$.
+This costs at most $1400l^{-5}\sqrt{S_gP}$.
+The prefix sum in $M$ costs at most $480l^{-5}\sqrt{S_gP}$,
+using $l\,\Delta\delta_i\le3/(lN^2)$ and
+$\sum\|p_i\|\le\sqrt{3/l}\,N\sqrt P$. The two endpoint
+terms cost at most $1104l^{-5}\sqrt{S_gP}$ since $e\le1/(lN)$.
+Thus $|M|\le4000l^{-5}\sqrt{S_gP}$.
+
+Finally $E\ge-13l^{-2}P$. For the first sum use
+$|\alpha_i-\beta_i|\le(1+9/l^2)\beta_i$; for the second use
+$\delta_{i-1}\le\min(3\beta_i/l^2,B_{i-1})$ and $2ab\le a^2+b^2$.
+The endpoint costs at most $P$. Completing the square now gives
+\[
+ S\ \ge\ \left(\sqrt{S_g}-2000l^{-5}\sqrt P\right)^2+
+       \left(\frac1{2C}-13l^{-2}-4\,000\,000l^{-10}\right)P\ge0.
+\]
+The sharp example is the common-slope absolute-value instance in
+Theorem~\ref{th:scalar}. The certificate \texttt{constant-underrelaxed.json}
+and its standard-library checker verify the weight identities, the graph
+decomposition, the local expansion, and the rational comparisons used in
+these estimates.
+\end{proof}

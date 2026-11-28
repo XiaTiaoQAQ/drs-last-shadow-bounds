@@ -1,0 +1,64 @@
+\subsection{A two-dimensional counterexample to Conjecture 5.7}
+\begin{theorem}\label{th:momentum-no}
+In Algorithm 3 take $\gamma=L=1$, $\lambda=1/64$, $u^1=w^1=(1,0)$,
+and $N=1600$. Put $a=(3,4)$, $s=\ip az$ and
+\[
+ f(z)=\frac{(\max\{s,0\})^2/15+(\min\{s,0\})^2}{50}.
+\]
+Let $R_g$ denote the actual gap at $y^N$ divided by the proposed upper
+bound. For the everywhere-finite quadratic and, in the extended-real convention, the line indicator, respectively,
+\[
+ \begin{array}{ll}
+ g(z)=63z_2^2/2 & 2.00313181<R_g<2.00313182,\\
+ g=\iota_{\{z_2=0\}} & 2.19213505<R_g<2.19213506 .
+ \end{array}
+\]
+\end{theorem}
+\begin{proof}
+Both functions are closed, proper, convex, nonnegative and minimized at zero.
+Both proximal maps fix zero. The two quadratic pieces of $f$ and their
+first derivatives agree on $s=0$. On each side its Hessian is
+$aa^\top/25$ times $1/15$ or $1$, respectively. Integrating on line segments
+shows that the global Lipschitz constant is $1$, attained on the negative
+half-space. In particular Assumption 5 and the parameters of
+Conjecture 5.7 in \cite{AZ} are satisfied.
+
+Writing $p=w-x$, the first proximal equation gives
+$p=c\ip aw a/25$, with $c=1/16$ on $\ip aw\ge0$ and $c=1/2$ otherwise.
+The sign follows from $\ip aw=(1+\kappa)\ip ax$ on the branch with
+curvature $\kappa$. Write $z=w-2p$. The second proximal point is
+$(z_1,0)$ for the indicator and $(z_1,z_2/64)$ for the finite quadratic.
+
+For clarity, the following integer recurrence specifies the entire computation.
+Store $(w^k,u^k)=(W,U)/H$ with $H>0$, starting from $W=U=(1,0)$,
+$H=1$. Let $l=3W_1+4W_2$ and put $t=l$ when $l\ge0$, $t=8l$
+otherwise. Set $M=1$ for the indicator and $M=64$ for the quadratic.
+Define
+\[
+ Y_1=M(400W_1-6t),\quad
+ Y_2=\begin{cases}0&M=1,\\400W_2-8t&M=64,\end{cases}\quad
+ B=(3Mt,\ M(400W_2-4t)-Y_2).
+\]
+Then $y^k=Y/(400MH)$ and $x^k-y^k=B/(400MH)$.
+For $k=1,\ldots,N-1$ compute $J=25600M$, $V=JW-B$ and replace
+\[
+ (W,U,H)\ \longleftarrow\ ((2k+3)V-kJU,\ (k+3)V,\ (k+3)JH).
+\]
+Here $u^{k+1}=V/(JH)$, so the formula implements exactly the prescribed
+momentum $k/(k+3)$. At $k=N$ compute $Y$ before updating. Set
+$h=400MH$, $r=3Y_1+4Y_2$, $d=15$ if $r\ge0$ and $d=1$ otherwise.
+For $K=0$ in the indicator case and $K=63$ in the quadratic case the ratio is
+\[
+ \frac{(r^2+25dK Y_2^2)(512+N^2+7N-8)}{6400\,d h^2}.
+\]
+Here $2/(8+(N^2+7N-8)/64)$ is the proposed upper bound. Multiplication
+by positive denominators gives the two strict rational comparisons in
+each case. The numbers of queries with nonnegative projection, including
+the last query, are 1247 for the indicator and 1241 for the finite
+quadratic. The rational data and enclosures are in
+\path{momentum-counterexample.json} and \path{momentum-finite.json}.
+One checker performs the integer recurrence above. The other computes
+the two proximal outputs at each step on an outward-rounded dyadic grid.
+Lean 4.14.0 independently reduces both integer trajectories in the
+kernel. Both terminal propositions have empty axiom lists.
+\end{proof}

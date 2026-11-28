@@ -1,0 +1,129 @@
+\section{A fixed pair in twelve dimensions}\label{sec:fixed-twelve}
+
+\begin{theorem}\label{th:fixed-twelve}
+There exist everywhere-finite closed convex functions $f,g$ on $\R^{12}$
+with $\operatorname{Lip}(\nabla f)=457/250$, $\gamma=1$, and
+$w^1=e_1$, $w^\star=x^\star=0$, with the following properties.
+At every positive multiple of 128 the second proximal point is the
+same point $y_e$, and its objective gap is exactly
+\[
+ F(y_e)-\min F=\frac{496153852377}{5000000000000000000000}.
+\]
+For this pair Conjecture 5.6 first fails at the dyadic horizon $2^{25}$
+and fails at every subsequent dyadic horizon. On the infinite silver
+sequence $\|w^{2^k+1}\|\to\infty$ and $F(y^{2^k+1})\to\infty$.
+\end{theorem}
+
+\begin{proof}
+Write $e=e_1$, $P=128$, $h_j=1+\rho^{\val(j)-1}$, and
+\[
+ b=\tfrac9{10},\qquad H_0=h_P=1+\rho^6,\qquad
+ a=(bH_0-1)^{-1}=(-89+63\sqrt2)/17>0 .
+\]
+Indices $i=0,\ldots,127$ label the rows of one block. Define
+$W_0=e$, $W_{127}=-ae$, and take the 126 intervening states, the
+128 first slopes $p_i$, and the two height lists $A_i,B_i$ from
+\texttt{fixed-twelve.json}. Divide spatial integers by $10^{19}$
+and heights by $10^{22}$. Put
+\[
+ D_i=(W_i-W_{i+1})/h_{i+1}\quad (i<127),\qquad
+ D_{127}=-ab e .
+\]
+Then $W_{127}-H_0D_{127}=e$. With $L=457/250$, write
+$X_i=W_i-p_i$, $Y_i=X_i-D_i$, and form the two lists
+\[
+ (X_i-p_i/L,p_i,A_i),\qquad (Y_i,D_i-p_i,B_i).
+\]
+
+For either list denote its rows by $(z_i,u_i,v_i)$,
+$c_i=\langle u_i,z_i\rangle-v_i$, and
+$\ell_i(z)=\langle u_i,z\rangle-c_i$. The data satisfy
+\begin{align}
+ &v_i>0,\quad c_i>0,\qquad c_i+v_j>\langle u_i,z_j\rangle
+       \quad(i\ne j),\label{eq:twelve-finite}\\
+ &\langle e,z_0\rangle\ge \max(0,\langle e,z_i\rangle),\qquad
+ \langle e,u_0\rangle\ge \max(0,\langle e,u_i\rangle)
+       \quad(1\le i<P).\label{eq:twelve-exposed}
+\end{align}
+In the first list, in addition,
+$\langle e,Y_{127}-z_0\rangle\le0$ and
+$\ell_i(Y_{127})\le0$ for every $i$.
+These finite claims are algebraic parts of the certificate. The
+standalone checker \texttt{independent\_twelve.py} constructs the steps
+by recursively duplicating the silver word, clears a common coordinate
+denominator, and tests all $2P(P-1)=32512$ strict comparisons, the 512
+axial comparisons including the origin, and the extra terminal evaluations.
+For integer $u,v$ of opposite signs it decides the sign of $u+v\sqrt2$
+by comparing $u^2$ and $2v^2$. A second implementation,
+\texttt{fixed\_twelve.py}, obtains each step from its index. Lean 4.14.0 also reconstructs both
+tables from the original integers. The kernel checks the intermediate
+coordinates exactly, all directed supports in groups of eight source rows,
+and the zero first value at the terminal shadow
+(\texttt{TwelveSupports.lean}). A separate kernel file checks the axial
+exposures, reset coefficients and dyadic threshold
+(\texttt{FixedTwelve.lean}).
+
+Set $\alpha=1/4$, $\nu=1/\sqrt2$. For the first and second lists respectively
+use the following positive pairs:
+\[
+ (s_f,r_f)=(1-(1+1/L)\alpha,\alpha),\qquad
+ (s_g,r_g)=(1-\nu-\alpha,\nu-\alpha).
+\]
+For a list and its pair $(s,r)$ define a single finite convex function
+\[
+ \Phi(z)=\max\left\{0,\ \max_{1\le i<P}\ell_i(z),\
+ \ell_0(z)+\frac r{2s}\bigl(\langle e,z-z_0\rangle_+\bigr)^2\right\},
+ \qquad u_+=\max\{u,0\}.
+\]
+By \eqref{eq:twelve-exposed} the hinge vanishes at the origin and at
+every listed point. Thus \eqref{eq:twelve-finite} gives
+$\Phi(0)=0$, $\Phi(z_i)=v_i$, $u_i\in\partial\Phi(z_i)$.
+Along $z=z_0+st e$, $t\ge0$, the plane $\ell_0$ dominates every
+other plane and zero. It dominates at $t=0$ and its axial slope is
+maximal by \eqref{eq:twelve-exposed}. The quadratic piece therefore
+remains active, with value and gradient
+\[
+ v_0+st\langle u_0,e\rangle+\tfrac12 sr t^2,\qquad u_0+rt e.
+\]
+Take $f$ to be the $1/L$-Moreau envelope of the first $\Phi$, and $g$
+to be the second $\Phi$. Both are nonnegative and vanish at zero.
+The additional terminal evaluations make $\Phi_f(Y_{127})=0$,
+so $f(Y_{127})=0$ as well. The last listed height gives $g(Y_{127})=B_{127}$.
+
+At input $(1+t)e$ the first slope is $p_0+\alpha t e$ and the first
+proximal point is $X_0+(1-\alpha)t e$. Indeed their sum is the input
+and subtracting the first slope divided by $L$ from this point yields
+the first-list ray point. The second proximal point and one of its
+subgradients are $Y_0+s_gt e$ and $D_0-p_0+r_gt e$. Their sum is the
+second input since $s_g+r_g=1-2\alpha$. The residual is consequently
+$D_0+\nu t e$, and the first silver step $h_1=\sqrt2$ sends every
+such input to $W_1$. All subsequent interior queries follow the
+listed rows by the two proximal inclusions.
+
+For every $m\ge0$ and $1\le i<P$, one has $h_{Pm+i}=h_i$ because
+$\val(Pm+i)=\val(i)$. The bridge following query $P(m+1)$ has
+length $H\ge H_0$ and sends $W_{127}$ to
+$(1+ab(H-H_0))e$. This is again on the incoming ray. Induction over
+blocks proves $y^{P(m+1)}=Y_{127}$ for all $m$ with exactly the same
+two functions and start. The exact comparisons
+\[
+ 4\rho^{24}B_{127}\le1<4\rho^{25}B_{127}
+\]
+give the claimed first failure among $N\ge128$; the universal
+certificates through 64 cover all earlier dyadic horizons.
+For the infinite schedule, the query immediately after $2^k$ has
+$t=ab(1+\rho^{k-1}-H_0)\to\infty$. On its second ray $g$ has leading
+quadratic coefficient $s_g r_g/2=(-11+8\sqrt2)/32>0$.
+This proves the two divergence statements.
+
+Finally, the Moreau smoothness bound is its least possible value.
+If $\Phi_f$ were differentiable everywhere, its gradient would be
+continuous, as for every differentiable finite convex function on all
+of $\R^{12}$. Every gradient projected onto $e^\perp$ would lie in
+the finite set consisting of zero and the projections of the $p_i$:
+each active smooth piece has one of these projections. Connectedness
+would force this projection to be constant. At zero it is zero
+and at least one listed $p_i$ has a nonzero transverse component.
+Thus some $z$ admits distinct subgradients $u,v$. At $z+u/L$ and
+$z+v/L$ the envelope gradients are $u$ and $v$, attaining $L$.
+\end{proof}

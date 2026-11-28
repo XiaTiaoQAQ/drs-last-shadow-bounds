@@ -1,0 +1,34 @@
+Lean (version 4.14.0, arm64-apple-darwin23.6.0, commit 410fab728470, Release)
+fc1f66ed531df7ac5ce5d8c80432f4bf03a759781c95cdaf61eedd463e541fd0  Universal.lean
+lean --trust=0 Universal.lean
+'SilverExtension.exact_scaling' does not depend on any axioms
+'SilverExtension.seam_margin' does not depend on any axioms
+'SilverExtension.bernstein_inverse' does not depend on any axioms
+'SilverExtension.first_supports' does not depend on any axioms
+'SilverExtension.second_supports' does not depend on any axioms
+'SilverExtension.gram_left' does not depend on any axioms
+'SilverExtension.gram_right' does not depend on any axioms
+1ec12f5832da86f4ece69f8c31b7bb213e16e75e128df226d41db63406b80972  FixedTwelve.lean
+lean --trust=0 FixedTwelve.lean
+'FixedTwelve.exact_word' does not depend on any axioms
+'FixedTwelve.first_axial_exposure' does not depend on any axioms
+'FixedTwelve.second_axial_exposure' does not depend on any axioms
+'FixedTwelve.ray_and_gap' does not depend on any axioms
+21ae9ee60235bd6d2bb04b311695dcf6a781ec6f3eb84fb625463465098c7103  Momentum.lean
+lean --trust=0 -s 262144 Momentum.lean
+'MomentumWitness.indicator_bound' does not depend on any axioms
+'MomentumWitness.finite_bound' does not depend on any axioms
+4ed42b198338547c531728266afb53220e35fc1bba378c3f81f4a8524e1412b3  Horizon128.lean
+lean --trust=0 Horizon128.lean
+'Silver128.exact_geometry' does not depend on any axioms
+'Silver128.first_supports' does not depend on any axioms
+'Silver128.second_supports' does not depend on any axioms
+'Silver128.affine_suffix' does not depend on any axioms
+'Silver128.ratio_interval' does not depend on any axioms
+4adee6a1dceb6b20261792a516b0e391ea1407cfe624bd9f1af54bf162452c20  TwelveSupports.lean
+lean --trust=0 -s 131072 TwelveSupports.lean
+'TwelveSupports.exact_geometry' does not depend on any axioms
+'TwelveSupports.terminal_zero' does not depend on any axioms
+'TwelveSupports.reconstructed_tables' does not depend on any axioms
+'TwelveSupports.first_supports' does not depend on any axioms
+'TwelveSupports.second_supports' does not depend on any axioms

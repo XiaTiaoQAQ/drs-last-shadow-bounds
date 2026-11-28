@@ -1,0 +1,97 @@
+\section{A parametric four-query block}
+\begin{theorem}\label{th:universal}
+For every real $C>0$ there are fixed finite-dimensional, everywhere-finite closed convex functions, a fixed unit start, and a fixed proximal parameter with $\gamma L=C$ such that
+\[
+ \lim_{k\to\infty} \big[F(y^{2^k})-\min F\big]=+\infty .
+\]
+One may take $L$ to be the least global Lipschitz constant of $\nabla f$. The finite dimension may depend on $C$. In particular this covers the entire interval $0<C<2\sqrt2-1$ of Conjecture 5.6.
+\end{theorem}
+
+Choose $0<t\le 1/5000$. Each local vector has two sites. Each site has a basis $e_0,\ldots,e_{10}$ with positive definite Gram matrix $G(t)=G_0+tG_1$. The two upper triangles, in row-major order from the diagonal to the right, are in \texttt{universal.json}. Triples $(a,b,d)$ represent $(a+b\sqrt2)/d$. The same file supplies numbers $A_0,A_1,A_2$ and $b_0,\ldots,b_3$ under \texttt{first\_heights\_scaled} and \texttt{second\_heights\_linear}. Let
+\[
+ a_0=\rho^{-2},\qquad \alpha=1/500,\quad\delta=3/2000,\quad \epsilon=10^{-8},\qquad V=(0,-a_0e_0).
+\]
+The local states and slope shapes are
+\[
+\begin{array}{c|cc}
+ i&W_i&H_i\\\hline
+ 0&(e_0,0)&(e_5,e_6)\\
+ 1&(e_1,e_2)&(e_7,e_8)\\
+ 2&(e_3,e_4)&(e_9,e_{10})\\
+ 3&(1+\alpha t)V&\epsilon t V .
+\end{array}
+\]
+The first slopes are $P_i=tH_i$. Write $h=(\sqrt2,2,\sqrt2)$ and put $D_i=(W_i-W_{i+1})/h_i$ for $i<3$, $D_3=(1+\delta t)V$. In the interpolation formulas use $L=t$. Thus $Z_i=W_i-(1+t)H_i$. The first rows have values $tA_i$ where $A_3=\epsilon t a_0^2/2$. Put
+\[
+ B_i(t)=\ip{D_i(0)}{W_i(0)-D_i(0)}_{G(0)}+t b_i .
+\]
+Use these as the second values at $Y_i$, of slopes $Q_i$. In particular $B_3(t)>0$ by the certificate. This value alone lower bounds the terminal gap.
+
+At a seam of depth $j$ after a four-query block the step is $1+\rho^{j+1}$. The rescaling into the next site equals
+\[
+ \eta_j=a_0[(1+\delta t)\rho^{j+1}-(\alpha-\delta)t]
+       \ \ge\ \rho^{j-1}(1+\sigma t),\qquad
+ \sigma=\delta-(\alpha-\delta)/\rho>1/1000.
+\]
+Indeed $W_3-(1+\rho^{j+1})D_3=(0,\eta_j e_0)$. In particular $\eta_j\ge\eta_0>0$.
+
+\paragraph{Finite algebraic certificate.}
+For the first table divide the slopes, values and costs by $t$, retaining the points. In either table denote the resulting data by $(z_i,p_i,v_i,c_i)$. The verified inequalities are
+\begin{align*}
+ v_i,c_i&>0, & c_i+v_j-\ip{p_i}{z_j}&>0\quad(i\ne j),\\
+ \eta_0 v_j-\ip{p_i^1}{z_j^0}&\ge0, &
+ -\ip{p_i^0}{z_j^1}&\ge0 .
+\end{align*}
+Superscripts label the two sites. There are 104 polynomials, of which eight cross terms vanish identically. The 96 others are strictly positive on $(0,1/5000]$. To reproduce the proof, for $P(t)=t^m\sum_{i\ge0}u_i t^i$, $u_0\ne0$, compare
+$u_0+\sum_{i>0,\,u_i<0}u_i(1/5000)^i$ to zero in $\Q(\sqrt2)$. This test succeeds for every nonzero polynomial. Exact Schur complements establish positive definiteness at both endpoints, hence throughout by convexity. Unit norm follows from $G_{00}(t)=1$. An independent implementation evaluates the rows at six rational nodes, interpolates in the degree-five Bernstein basis and certifies the signs of its coefficients. Degree at most five follows from the point and slope degrees at most two and the affine Gram matrix. The two computations use different field representations.
+
+For distinct, consecutive pairs of sites and ratio $r=\eta_j$, the forward support inequality is $c_i/r+r v_l\ge\ip{p_i^1}{z_l^0}$, and the reverse is $r c_i+v_l/r\ge\ip{p_i^0}{z_l^1}$. Both follow from the displayed inequalities. Disjoint placements have zero inner product.
+
+The file \texttt{Universal.lean} independently constructs the interpolation data at all six nodes from the integer Gram and height tables. Its kernel checks the Bernstein inverse and coefficients, the integer scaling, and strict diagonal dominance after a supplied congruence at each Gram endpoint. Positive definiteness of the congruence implies that its square change matrix has full rank, and hence that the original Gram is positive definite.
+
+\paragraph{A single pair in finite dimension.}
+Write $R_0=1$, $R_{j+1}=R_j\eta_{\val(j+1)}$. For every starting index $j$ and length $n\ge1$,
+\[
+ \frac{R_{j+n}}{R_j}\ge (1+\sigma t)^n\rho^{-s_2(n)},
+\]
+where $s_2(n)$ is the number of ones in the binary representation. Every interval of $n$ consecutive integers has at least $\lfloor n/2^h\rfloor$ multiples of $2^h$. Summing over $h\ge1$ gives $n-s_2(n)$ as the lower bound on the sum of valuations. Since $s_2(n)\le 1+\log_2 n$, the scale ratio tends to infinity uniformly in $j$.
+
+Let $m_0>0$ be the minimum of the actual local costs and heights in both unscaled tables and $M$ the maximum of the products $\norm{p_i}\norm{z_j}$ over both tables (using the actual first slopes). Set $K=1+M/m_0$. Choose a finite integer $P\ge4$ large enough that all ratios across $n\ge P-1$ are at least $K$. Use $P$ orthogonal sites of dimension 11. Block $j$ occupies sites $j,j+1$ modulo $P$ with scale $R_j$. If $2\le n<P-1$ the supports are disjoint. If $n\ge P-1$, Cauchy--Schwarz bounds any coincident-site cross product in either direction by $M$. The terms $r v_l$ and $r c_i$ in the two respective inequalities already exceed $M$. This proves global interpolation on the entire countable trajectory. For each bounded spatial ball every plane outside a finite initial list is negative there, since $R_j\to\infty$ and its intercept is at most $-m_0R_j^2$. Hence each supremum is locally a finite maximum. These two functions are defined once for the infinite silver sequence. The optimality conditions in the first section identify every query.
+
+At the start of the last of $2^m$ blocks the scale is $U_m=R_{2^m-1}$. Thus $U_m\ge(1+\sigma t)^{2^m-1}\rho^{-m}$; equivalently $U_0=1$ and $U_{m+1}=\eta_m U_m^2$. At $N=4\cdot2^m$ the gap is at least $B_3(t)U_m^2$, which tends to infinity.
+
+Given $C$, choose a positive rational $t\le\min(C,1/5000)$. The least smoothness constant can be set to $C$ in the same space. For $\tau=1/t-1/C\ge0$ transform every actual first row by
+\[
+ z'_i=z_i+\tau p_i,\qquad v'_i=v_i+\tau\norm{p_i}^2/2,\qquad
+ c'_i=c_i+\tau\norm{p_i}^2/2 .
+\]
+Its directed gap against row $j$ increases by $\tau\norm{p_i-p_j}^2/2$, and $z'_i+p_i/C=z_i+p_i/t=X_i$. The new envelope with parameter $1/C$ supplies the same first proximal queries. The increased costs preserve local finiteness. Its underlying maximum is locally polyhedral, is zero in a neighborhood of the origin, and has positive values at the first-table samples. The zero neighborhood follows from $\inf_j R_j>0$ and the strictly positive local costs. A locally polyhedral convex function on connected Euclidean space with singleton subgradients everywhere would be locally affine everywhere and thus affine. Hence some point has two distinct subgradients $v,w$. At inputs $z+v/C$ and $z+w/C$, the envelope gradients are $v,w$, showing that the least global Lipschitz constant is exactly $C$. Multiplying both normalized functions by $1/\gamma$ gives any prescribed proximal parameter with the same product. This proves Theorem~\ref{th:universal}.
+
+\paragraph{An explicit choice of dimension and horizon.}
+The construction admits integer bounds without iterating the silver sequence. Put $q=\lceil1000/t\rceil$ and choose an integer $b\ge0$ with $2^b\ge K$. On $2^k\le n<2^{k+1}$, Bernoulli's inequality, $s_2(n)\le k+1$, and $\rho<4$ give
+\[
+ R_{j+n}/R_j \ \ge\ 2^{\lfloor 2^k/q\rfloor-2(k+1)} .
+\]
+Choose $k\ge2$ with $\lfloor 2^k/q\rfloor\ge 2(k+1)+b$. Doubling the numerator preserves the inequality at all later $k$. Thus $P=2^k+1$ and dimension $11P$ suffice. Likewise choose $h\ge0$ with $2^{-h}\le B_3(t)$. If $\lfloor(2^m-1)/q\rfloor\ge 2m+h+1$, then $U_m\ge2^{h+1}$ and the normalized gap exceeds one at $4\cdot2^m$ and every later dyadic horizon. The two integer tests terminate for every $t>0$. The standard-library program \texttt{construction.py} implements them. For example, at $C=10^{-8}$ it gives dimension $387\,028\,092\,977\,163$ and persistent violation for $N\ge70\,368\,744\,177\,664$ along the dyadics. These are sufficient bounds.
+
+\paragraph{A finite common horizon.}
+For $t=1/5000$ the inequality $(1+t/1000)^{5\,000\,000}\ge2$ follows from Bernoulli's inequality. At $m=28$, $2^m-1$ contains 53 disjoint groups of this length. Substitution of $U_m\ge 2^{53}\rho^{-28}$ and the certified $B_3$ gives a ratio greater than $14\,933\,470\,044\,693$ at $N=2^{30}$. This single certificate applies, in particular, to the exact products $1/100$, $1/10$, $1/4$ and $1/2$ by the first-row transformation. The horizon is an explicit sufficient one.
+
+\paragraph{Direct small-parameter instances.}
+The four additional \texttt{direct-} files use a four-query block with $L$ set in the active interpolation tables to the specified value. They use the same two-site format as the finite-horizon files described below, with rational interior states and slopes, and the indicated field-valued endpoint. The verifier checks all local supports, each adjacent depth below the recorded cutoff $J$, and the two tail inequalities $\eta_J v_l\ge\ip{p_i^1}{z_l^0}$, $\eta_J c_i\ge\ip{p_i^0}{z_l^1}$. At all greater depths monotonicity of $\eta_j$ gives the supports. Set $M=2^{160}$ and $u_0=M$, and use integer arithmetic to take
+\[
+ u_{j+1}=\left\lfloor \lfloor M\eta_j\rfloor u_j^2/M^2\right\rfloor.
+\]
+By induction $U_j\ge u_j/M\ge0$. The terminal test is $4\rho^{j+2} B_3(u_j/M)^2>1$. The following integer lower bounds use this rounding in the conservative direction.
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+$\gamma L$ & Queries & Ratio strictly exceeds\\
+\midrule
+$1/2$ & $16\,384$ & $235\,296\,916$\\
+$1/4$ & $32\,768$ & $48\,635\,528$\\
+$1/10$ & $65\,536$ & $3\,804$\\
+$1/100$ & $1\,048\,576$ & $1\,163\,948\,759$\\
+\bottomrule
+\end{tabular}
+\end{center}

@@ -1,0 +1,58 @@
+\section{The first failing dyadic horizon}
+\begin{theorem}\label{th:first}
+Over $0<\gamma L<2\sqrt2-1$, the smallest dyadic horizon for which Conjecture 5.6 fails is 128. Unit-radius counterexamples have dimension 36 at $\gamma L=9/5$ and dimension 10 at $\gamma L=457/250$.
+\end{theorem}
+The universal upper bounds for $N=2,4,8,16,32,64$ are Theorem 1(c) and the level certificates of \cite{W}. These are all smaller horizons of the original schedule, which starts at $k=1$. Here is the construction for the other direction.
+
+Fix $\gamma=1$, $L=9/5$, $a=17/200$, $b=9/10$, and $N=2^k$ with $k=7,8,9$. For the first half use $N/16$ eight-query blocks, each on two consecutive sites. A site has dimension $d_0$ and distinguished vector $e=(1,0,\dots,0)$. In file \texttt{horizon-}$N$\texttt{.json}, divide each spatial integer by the coordinate denominator and each height by the height denominator. The vectors in W are $W_1,\ldots,W_6$ in local zero-based notation, between $W_0=(e,0)$ and $W_7=(0,-ae)$. The eight first slopes are P. Set $D_i=(W_i-W_{i+1})/h_i$ along $\pi_3$, $D_7=bW_7$, and use the two interpolation tables of the first section with heights A and B. At the end of each block multiply its scale by
+\[
+ \eta_j=a[b(1+\rho^{j+2})-1],
+\]
+where $j$ is the valuation of the one-based block number. This includes the middle seam of the full horizon. Starting with $U_0=1$, put $U_{i+1}=\eta_i U_i^2$. With $m=k-4$ the middle seam sends the state to $Re$ in the last site, where $R=U_m\eta_m$.
+
+For the second half put $s=\rho^{k-1}$ and $q=R e/(2s)$ in that site. Prescribe first slope zero with value zero and second slope $q$ with value $\ip qy$ at each query. The first shadow is $w$ and the second $y=w-q$. The remaining $N/2-1$ updates have total length $s-1$, by the silver recursion. Hence the final shadow is $Re/2$. Include this point with zero first slope and value. On the certified interpolants the objective is exactly $R^2/(4s)$ and its ratio to the conjecture is $\rho R^2$.
+
+\begin{center}
+\begin{tabular}{rrrll}
+\toprule
+$N$ & $d_0$ & Dimension & Objective lower bound & Ratio lower bound\\
+\midrule
+128 & 4 & 36  & 0.000579271079 & 1.107571151\\
+256 & 4 & 68  & 0.000642604084 & 2.966258228\\
+512 & 5 & 165 & 0.001907383778 & 21.255887567\\
+\bottomrule
+\end{tabular}
+\end{center}
+\texttt{finite.py} expands all the sparse ambient coordinates, verifies both proximal inclusions and each update with the recursively generated schedule, and tests every ordered pair of affine supports in each table, including between prefix and suffix. The first table has $N+1$ rows and the second has $N$. Both directions against the origin are checked separately. All signs are calculated in $\Q(\sqrt2)$. These tests and the interpolation lemma establish the stated objective values on everywhere-finite functions. This proves Theorem~\ref{th:first}.
+
+A second certificate uses a dense prefix in dimension 10 with $L=457/250$ and $b=9/10$. The file \texttt{compact-128.json} specifies $a$ as a rational number. In this certificate $W_0=e_1$, $W_{63}=-ae_2$, and the 62 intermediate states, 64 first slopes, and the two height arrays are explicit rationals. Form both tables exactly as above, with $D_{63}=bW_{63}$. The middle relaxation gives $R=a[b(1+\rho^5)-1]$ in direction $e_2$; use the same 64-query affine suffix. The full replay in \texttt{compact\_horizon.py} tests the 33,025 ordered pairs and the origin. It gives
+\[
+  1.005906088<\rho R^2<1.005906089.
+\]
+The same dense-prefix verifier, using 128 prefix queries in dimension 12, gives a ratio in $(1.322023346,1.322023347)$ at $N=256$. At $N=512$ the 256-query prefix in dimension 12 gives a ratio in $(1.744269298,1.744269299)$. The files are \texttt{compact-256.json} and \texttt{compact-512.json}. These are separate fixed-horizon instances.
+
+For $N=128$, \texttt{Horizon128.lean} checks the local and adjacent tables, both ends of each affine suffix interval, and the strict two-sided ratio enclosure. Testing the ends suffices because each such support gap is affine in the suffix coordinate. The Lean sources for this example and the parametric block use only the standard library of Lean 4.14.0. Twelve arithmetic declarations have empty axiom audits. The interpolation and infinite-trajectory arguments are supplied here as mathematical proofs.
+
+\section{Fixed pairs with divergent dyadic objectives}
+\subsection{An instance in 1028 dimensions}
+\begin{theorem}\label{th:ring}
+At $\gamma=1$, $L=9/5$, a single convex pair on $\R^{1028}$ and one unit start violate Conjecture 5.6 at every dyadic $N\ge2048$. Their dyadic terminal objective gaps tend to $+\infty$.
+\end{theorem}
+A separate local table is supplied in \texttt{fixed-ring.json}. Its integer period is $P=257$ and its site dimension is $d_0=4$. The data, the scale recursion, and the cyclic arrangement specify the pair. The proof of local finiteness below establishes that it is defined on the entire Euclidean space.
+
+For clarity let $R_n=\prod_{j=1}^n\eta_{\val(j)}$. The product in any window of length $n$ is at least $R_n$. Indeed the number of terms of valuation at least $j$ is at least $\lfloor n/2^j\rfloor$. Factor the product into $n$ copies of $\eta_0$ and successive ratios $\eta_j/\eta_{j-1}\ge1$ with these counts as exponents. Use the temporal anchor $B_0=2^s$ specified by the checker, independent of the spatial period. The verifier finds $S=R_{B_0}>1$ and takes $m_0=\min_{0\le r<B_0}R_r>0$. Thus an arbitrary window of length $n$ has product at least $S^{\lfloor n/B_0\rfloor}m_0$, and $R_j\to\infty$.
+
+Only positive block gaps congruent to $0,1,-1$ modulo $P$ can overlap. For each class the verifier forms an integer threshold above every relevant cross product divided by the corresponding strictly positive target height or source cost. A ratio greater than or equal to the threshold makes both directed inequalities immediate. Below these thresholds only finitely many lag lengths require inspection. For such a length $n$ choose $B=2^d>n$. A window starting at any prescribed index modulo $B$ has fixed multiplicities at levels below $d$ and at most one remaining bridge, of level $d+j$. For this last bridge enumerate $j\ge0$ up to the threshold, valid for the whole tail by monotonicity. The two exact inequalities checked are $c_i/r+r v_l\ge\ip{p_i}{z_l}$ and $r c_i+v_l/r\ge\ip{p_i}{z_l}$ with the respective directed embeddings. Thus all block pairs, at all future times, satisfy the supports. Positive costs and $R_j\to\infty$ give local finiteness as in Theorem~\ref{th:universal}. The terminal second value supplies $F(y^{8\cdot2^j})\ge B_7 U_j^2$. The certificate checks $U_8>1$, $\eta_8>1$ and strict violation at $j=8$. The square recurrence gives divergence and persistence thereafter.
+
+\subsection{A fixed pair in 363 dimensions}
+\begin{theorem}\label{th:anchor}
+At $\gamma=1$, $L=457/250$ there is a single everywhere-finite convex pair on $\R^{363}$ with a unit start whose dyadic objective gaps tend to infinity. The bound fails at each dyadic $N\ge4096$.
+\end{theorem}
+\begin{proof}
+Use the 128-query rational template in \texttt{fixed-anchor.json}. Its 12 coordinates consist of an entry coordinate, an exit coordinate, and ten private coordinates. Set $W_0=e_1$, $W_{127}=-ae_2$, $D_{127}=bW_{127}$. The remaining states, first slopes and heights are supplied as integer tables with given denominators. Reconstruct the two interpolation tables by the formulas in the first section. The internal silver steps determine each other $D_i$. The seam scale is $\eta_j=a[b(1+\rho^{6+j})-1]$. All origin margins are strictly positive.
+
+Take 33 orthogonal unit vectors $v_j$ and 33 mutually orthogonal ten-dimensional subspaces, all perpendicular to the $v_j$. With cyclic index $j$, a block uses $v_j,v_{j+1}$ as its two distinguished coordinates and subspace $j$ for its private coordinates. Multiply its template by the running scale as in Theorem~\ref{th:ring}. Thus consecutive blocks share just one coordinate, and the update on the shared coordinate gives the prescribed next input.
+
+Write $R_i=\prod_{h=1}^i\eta_{\nu_2(h)}$. The certificate gives
+$R_{32}>1$ and $R_{32}\min_{0\le i<32}R_i\ge40\,000\,000$. The window argument in Theorem~\ref{th:ring} gives the latter threshold for every lag of length at least 32. For each pair of table rows the checker tests the full equal-site product, the forward shared-coordinate product, and the reverse shared-coordinate product against this threshold times both the source cost and the target height. Lags from 2 through 31 have disjoint supports. At lag 1 a threshold of 1210 suffices in the two actual directions. Nine smaller seam scales are tested directly against every row pair. This proves all supports for the countably many blocks. Strict origin costs and uniform growth give locally finite suprema. Finally the exact square recurrence at $N=4096$ gives scale greater than one, next seam greater than one, and a strict crossing using the last nonsmooth height. The increasing seams and the square recurrence give divergence and persistence. The full standard-library check is \texttt{dense\_ring.py}.
+\end{proof}

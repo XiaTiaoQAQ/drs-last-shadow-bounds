@@ -1,0 +1,86 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=26mm,vmargin=24.5mm]{geometry}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,xcolor,xurl,hyperref}
+\definecolor{paperlink}{HTML}{19466D}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=paperlink,
+  citecolor=paperlink,
+  urlcolor=paperlink,
+  pdfauthor={Yifan Wang (XiaTiaoQAQ)},
+  pdftitle={Sharp bounds and counterexamples for the last Douglas--Rachford shadow}
+}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\prox}{\operatorname{prox}}
+\newcommand{\val}{\nu_2}
+\title{Sharp bounds and counterexamples for the last Douglas--Rachford shadow}
+\author{Yifan Wang\thanks{Email: \href{mailto:wangyifan@404.fan}{wangyifan@404.fan}. Code and certificates: \url{https://github.com/XiaTiaoQAQ/drs-last-shadow-bounds}.}}
+\date{November 29, 2026}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every admissible positive $\gamma L$, a fixed finite-dimensional convex problem has dyadic last-shadow objective gaps tending to infinity under silver-relaxed Douglas--Rachford splitting. The first dyadic horizon at which any admissible problem violates Conjecture 5.6 is 128, with a witness in dimension 10. On a single pair in dimension 12 the last shadow equals the same nonoptimal point at every multiple of 128, while objectives immediately after the dyadic bridges tend to infinity. For this pair the proposed bound fails at every dyadic horizon from $2^{25}$ onwards. A fixed pair in dimension 230 has objective gaps tending to infinity at the dyadic horizons themselves. For constant relaxation we prove the sharp last-shadow bound of Conjecture 5.1 for all horizons and every parameter in the proposed intervals, including their upper endpoints. For the momentum algorithm an explicit planar pair of everywhere-finite functions disproves Conjecture 5.7 at 1600 queries. The finite algebraic certificates can be replayed with standard-library integer and rational arithmetic.
+\end{abstract}
+
+\section{Iteration and interpolation}
+We use Assumption 5 and Algorithms 2 and 3 of Abbaszadehpeivasti and Zamani \cite{AZ}. Set $F=f+g$ and $\rho=1+\sqrt2$. For the counterexamples put $\gamma=1$ and $w^\star=x^\star=0$. From an input $w$ evaluate
+\[
+ x=\prox_f(w),\qquad y=\prox_g(2x-w),\qquad D=x-y.
+\]
+The update is $w^+=w-hD$. With $N=2^k$ the steps before $y^N$ form $\pi_k$, where $\pi_0=()$ and $\pi_{k+1}=(\pi_k,1+\rho^{k-1},\pi_k)$. The step following query $j$ in the infinite sequence is $1+\rho^{\val(j)-1}$. Its first $2^k-1$ terms give $\pi_k$ by induction. At the last query the paper appends $1$, which leaves the reported $y^N$ independent of that update. Conjecture 5.6 bounds $F(y^N)-F(x^\star)$ by $\norm{w^1-w^\star}^2/(4\gamma\rho^k)$ for $0<\gamma L<2\sqrt2-1$. The silver counterexamples have unit initial radius and both functions are finite everywhere.
+
+For a list $(z_i,p_i,v_i)$ define $c_i=\ip{p_i}{z_i}-v_i$. If $v_i,c_i\ge0$ and all $c_i+v_j\ge\ip{p_i}{z_j}$, the supremum of the planes $\ip{p_i}{z}-c_i$ and zero is convex, zero at zero, and realizes the specified values and subgradients. For a finite list the supremum is finite everywhere. In the countable construction below we prove local finiteness. Apply this rule to obtain $\phi,g$. Define $f(x)=\min_z\{\phi(z)+L\norm{x-z}^2/2\}$. The minimizer $z(x)$ is unique and $p=L(x-z(x))\in\partial\phi(z(x))$. Minimizing the affine support plus the quadratic gives a lower affine model of slope $p$ for $f$. Using $z(x)$ as a trial point gives the matching upper model with quadratic error $L\norm{\Delta x}^2/2$. Thus $\nabla f(x)=p$. Monotonicity gives $\norm{p-p'}^2\le L\ip{p-p'}{x-x'}$. Both $f$ and $g$ attain zero at zero.
+
+Specifically, prescribe $W,P,D$. Write $X=W-P$, $Y=X-D$, $Q=D-P$, $Z=X-P/L$. A first-list row at $Z$ of slope $P$ gives $\nabla f(X)=P$. A second-list row at $Y$ of slope $Q$ gives $Q\in\partial g(Y)$. Since $W-X=P$ and $2X-W-Y=Q$, these are exactly the two unique proximal outputs. Positive rescaling of points and slopes by $r$ requires rescaling the row values and costs by $r^2$.
+
+Altschuler and Parrilo \cite{AP} analyze the silver steps for gradient descent on smooth convex objectives. Bok and Altschuler \cite{BA} obtain related acceleration for proximal gradient methods. For Douglas--Rachford splitting, Santamaria \cite{S} proves convergence and residual estimates under a pointwise upper bound on relaxation and a condition on cumulative relaxation. The bridges considered here grow as $1+\rho^{k-1}$ and the quantity evaluated is the primal objective at the second proximal point.
+
+\input{universal}
+\input{horizons}
+\input{colored-ring}
+\input{fixed-twelve}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../figures/silver_critical_horizon_and_12d.pdf}
+\caption{(a)~Exact critical dyadic horizon for Conjecture~5.6: universal certificates establish tightness through $N=64$ over the full interval $0<\gamma L\le 2\sqrt{2}-1$, whereas explicit unit-radius counterexamples begin at $N=128$ in dimension~36 ($\gamma L=9/5$, ratio $1.108\times$) and dimension~10 ($\gamma L=457/250$, ratio $1.006\times$). (b)~Behavior on the single fixed 12-dimensional convex pair of Theorem~\ref{th:fixed-twelve} ($\gamma L=457/250$): the dyadic shadow $y^{2^k}$ returns periodically to the same nonoptimal point $y_e$ with constant gap $B_{127}$ (crossing the conjectured bound at $k=25$ with ratio $1.473\times$), while the post-bridge shadow $y^{2^k+1}$ escapes as $\Theta(\rho^{2k})$.}
+\label{fig:silver-critical-12d}
+\end{figure}
+
+\input{truncated-word}
+\input{bounded-orbit}
+\input{other-conjectures}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../figures/conjecture_5_7_planar.pdf}
+\caption{Planar counterexample to Conjecture~5.7 (Theorem~\ref{th:momentum-no}, Algorithm~3 with $\gamma=L=1$, $\lambda=1/64$, $u^1=w^1=(1,0)$). (a)~Level sets of $f+g$ for the everywhere-finite quadratic $g(z)=\frac{63}{2}z_2^2$, the curvature discontinuity seam $3z_1+4z_2=0$ of $\nabla^2 f$, and the resulting iterate trajectory $y^k$ ($k=1,\ldots,1600$). (b)~Objective-to-bound ratio $R_g(k)$ along Algorithm~3, crossing $1$ at $k=1371$ and reaching $2.0031\times$ (finite quadratic) and $2.1921\times$ (line indicator) at $N=1600$.}
+\label{fig:conjecture-5-7}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../figures/section5_resolution_atlas.pdf}
+\caption{(a)~Complete proof partition for Conjecture~5.1 (Theorem~\ref{th:complete}) across the full parameter domain $(0,(1+\sqrt{5})/2]\times(0,2\sqrt{2}-1]$, combining short total relaxation ($h\le 3/5$), five physical-time tensor-Bernstein slices ($\lambda\le 1/8$), and the moderate-to-large relaxation regime ($\lambda\in[1/8,1/4]\cup[1/4,(1+\sqrt{5})/2]$). (b)~Quantitative synthesis of the certified bounds and counterexamples resolving Conjectures~5.1, 5.6, and~5.7.}
+\label{fig:section5-atlas}
+\end{figure}
+
+\paragraph{Acknowledgments.}
+AI tools were used to assist with exploration and verification.
+
+\begin{thebibliography}{9}
+\bibitem{AZ} H. Abbaszadehpeivasti and M. Zamani. On the convergence rate of the Douglas--Rachford splitting algorithm. \href{https://arxiv.org/abs/2509.06676v2}{arXiv:2509.06676v2} (2025).
+\bibitem{W} Y. Wang. Silver-relaxed Douglas--Rachford splitting: a counterexample and sharp last-shadow bounds. \href{https://doi.org/10.5281/zenodo.24619665}{Release 1.0.0}, commit \texttt{6d891b9}, and \href{https://doi.org/10.5281/zenodo.24621076}{release 1.1.0}, commit \texttt{f98e453}, 2026. Both supply the same upper certificates through 64 queries.
+\bibitem{THG} A. B. Taylor, J. M. Hendrickx and F. Glineur. Exact worst-case performance of first-order methods for composite convex optimization. \href{https://arxiv.org/abs/1512.07516}{arXiv:1512.07516}.
+\bibitem{AP} J. M. Altschuler and P. A. Parrilo. Acceleration by stepsize hedging: Silver Stepsize Schedule for smooth convex optimization. \emph{Mathematical Programming} 213, 1105--1118. \href{https://doi.org/10.1007/s10107-024-02164-2}{DOI 10.1007/s10107-024-02164-2}.
+\bibitem{BA} J. Bok and J. M. Altschuler. Optimized methods for composite optimization: a reduction perspective. \emph{Mathematical Programming}, 2026. \href{https://doi.org/10.1007/s10107-026-02377-7}{DOI 10.1007/s10107-026-02377-7}.
+\bibitem{S} M. Santamaria. Sharp convergence of extended Douglas--Rachford splitting with variable relaxation. \href{https://arxiv.org/abs/2611.29137}{arXiv:2611.29137} (2026).
+\end{thebibliography}
+\end{document}

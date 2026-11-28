@@ -1,0 +1,53 @@
+name: Verify Exact Certificates & Lean Kernel
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  python-exact-verification:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Replay all 46 exact certificates (Conjectures 5.1, 5.6, and 5.7)
+        run: |
+          python3 -B -S verify.py
+          python3 -B -S independent_family.py
+          python3 -B -S independent_twelve.py
+          python3 -B -S constant_adjacent.py
+          python3 -B -S constant_uniform.py
+          python3 -B -S construction.py 1/100000000
+
+  lean-kernel-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: leanprover/lean-action@v1
+        with:
+          toolchain: leanprover/lean4:v4.14.0
+          auto-config: "false"
+          use-github-cache: "false"
+          use-mathlib-cache: "false"
+
+      - name: Forbidden keyword audit across all Lean files
+        run: |
+          if git grep -nwE 'sorry|sorryAx|admit|axiom|native_decide|ofReduceBool|implemented_by|extern|unsafe|partial' -- 'lean/*.lean'; then
+            exit 1
+          fi
+
+      - name: Run pure-kernel Lean 4.14.0 (--trust=0) checks on fast modules
+        run: |
+          cd lean
+          lean --trust=0 Universal.lean
+          lean --trust=0 FixedTwelve.lean
+          lean --trust=0 Horizon128.lean
+          python3 -B -S audit.py --recorded

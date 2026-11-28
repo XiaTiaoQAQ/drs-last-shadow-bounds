@@ -1,0 +1,47 @@
+\subsection{Escape is necessary for persistent violations}
+\begin{theorem}\label{th:escape}
+Under Assumption 5 in finite dimension, take any fixed instance with
+$0<\gamma L\le2$. Write $n_k=2^k$ and let $w^{n_k+1}$ denote the
+next input on the infinite silver sequence. If $K$ is an infinite set
+of levels on which both $w^{n_k}$ and $w^{n_k+1}$ are bounded, then
+\[
+ \lim_{k\to\infty,\ k\in K}\gamma\rho^k
+       [F(y^{n_k})-\min F]=0.
+\]
+Consequently, for a fixed start and fixed reference point, along any
+infinite sequence of strict violations the larger of the norms of
+these two inputs tends to infinity.
+\end{theorem}
+\begin{proof}
+Write $P_f=\prox_{\gamma f}$, $P_g=\prox_{\gamma g}$,
+$x=P_f(w)$, $y=P_g(2x-w)$, $D=x-y$, and $S=\{w:D(w)=0\}$.
+The set $S$ is nonempty by Assumption 5 and closed by continuity.
+For any $v\in S$, $Y(v)=P_g(2P_f(v)-v)$ is a primal minimizer by
+the two proximal inclusions. Firm nonexpansiveness of $P_f$
+implies nonexpansiveness of $2P_f-I$. Thus $Y=P_g(2P_f-I)$ is
+nonexpansive as well.
+
+Let $E=\gamma(\nabla f(x)-\nabla f(y))$, $C=\gamma L$. The two inclusions
+give $(D-E)/\gamma\in\partial F(y)$. Smooth convex interpolation in
+both directions gives $\ip{D}{E}\ge\norm E^2/C$. Consequently
+$\norm{D-E}^2\le\norm D^2-(2/C-1)\norm E^2\le\norm D^2$.
+The subgradient inequality at $y$, comparison with $Y(v)$, and an
+infimum over $v\in S$ yield
+\[
+ 0\le\gamma[F(Y(w))-\min F]\le\norm{D(w)}\,\mathrm{dist}(w,S).
+\]
+At $n_k$ the next input on the infinite schedule satisfies
+$w^{n_k+1}=w^{n_k}-(1+\rho^{k-1})D(w^{n_k})$. Hence
+$\rho^k\norm{D(w^{n_k})}\le\rho\norm{w^{n_k+1}-w^{n_k}}$
+is bounded on $K$ and $D(w^{n_k})\to0$ there. Every cluster point
+of the bounded pre-seam inputs belongs to $S$. Finite-dimensional
+compactness now gives $\mathrm{dist}(w^{n_k},S)\to0$ on $K$.
+This proves the limit. For the consequence, a reference radius zero
+gives a stationary trajectory. At every violation with positive
+radius the scaled gap is strictly greater than one quarter of the
+squared reference radius. A bounded subsequence of both inputs would
+contradict the limit. The finite schedules report the same $y^{n_k}$
+as the infinite sequence.
+\end{proof}
+The two vector square identities and the uniform silver seam
+inequality are checked coefficientwise by \texttt{bounded\_orbit.py}.

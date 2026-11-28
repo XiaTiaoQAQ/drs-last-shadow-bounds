@@ -1,0 +1,15 @@
+{
+  "algorithm": 2,
+  "conjecture": "5.1",
+  "relaxation_upper": 1,
+  "power": 10,
+  "cap_denominator": 10000000,
+  "deviation_energy": 225,
+  "late_mean": 70,
+  "prefix_mean": 92,
+  "terminal_slope": 5,
+  "terminal_gradient": 7,
+  "quadratic_loss": 13,
+  "mixed_terms": [150, 1400, 480, 1104],
+  "mixed_bound": 4000
+}

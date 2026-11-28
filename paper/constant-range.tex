@@ -1,0 +1,31 @@
+\subsection{Relaxations bounded away from zero}
+\begin{theorem}\label{th:moderate}
+For all finite dimensions and all $N\ge2$, the bound of Conjecture 5.1 holds for $1/8\le\lambda\le(1+\sqrt5)/2$ and $0<\gamma L\le183/100$.
+\end{theorem}
+\begin{proof}
+Take $c=183/100$. For $m=N-1\ge J=22$ use the adjacent-edge decomposition and length-two transfers of Theorem~\ref{th:unit}. Work on each of the intervals $[1/8,1/4]$, $[1/4,81/50]$, with endpoints $l_-,l_+$. Their union contains the claimed range. The initial $J$ cells have nonnegative repaired total weights at the rational partition nodes given in the two \texttt{constant-range} files. Interpolate the weights linearly between these nodes. Their differences from the original weights have zero circulation and zero outgoing first moment at every node, hence throughout each interval. On the reduced coordinates $p_1,\ldots,p_{J+1},u_1,\ldots,u_J$, the matrix of the corrected sum has degree at most two in $l$. Indeed the positions are affine in $l$, the corrections are affine, and each $H_i$ is quadratic. The three Bernstein matrices have strictly positive exact Schur pivots in each subinterval. The program \texttt{range\_prefix.py} constructs their entries directly from the directed oracle edges and $H_i$.
+
+Write $I=128$. The variable transfer coefficients satisfy $0\le a_i\le1/3$; the nonnegativity argument in Theorem~\ref{th:unit} applies to the sum of the incoming and outgoing changes on each directed edge. In scaled variables $(p,u,v,U,V)=(p_i,iu_i,iv_i,iu_{i+1},iv_{i+1})$ and $q=1/i$, the contribution $H_i/l$ is
+\[
+ B=p^2/(2c)-pu+[1-l/2+(1/l-1)q]u^2+
+                  [1/c-(1/(2c)+1/l)q]v^2.
+\]
+The correction $E_i/l$ equals $a_i(1-q)^2[(l-1)u^2+uU+uV-vU+(vV-v^2)/c]$. The full $u^2$ coefficient has derivative $-1/2-q/l^2+a_i(1-q)^2<0$. The $v^2$ coefficient increases in $l$. In a terminal cell the transfer is omitted and the same monotonicity holds. Thus replacing $l$ by $l_+$ in the $u^2$ coefficient and by $l_-$ in the $v^2$ coefficient gives a common lower quadratic form.
+
+For $J<i<I$ put $W_i/l=(p,u,v)S_i(p,u,v)^\top$ in these scaled coordinates. For $i\ge I$ use the stationary form $W_i$ of Theorem~\ref{th:unit} with the new rational $\beta,h,K$. Check $S_{J+1}\succ0$ and, for $J<i<I$, both lower forms
+\[
+ (H_i+E_i+W_{i+1}-W_i)/l,\qquad
+ (H_i-W_i)/l+i(p+qv)^2/(2c).
+\]
+The second is used only in the last cell. For the first, the next transient coordinates are $(p+qv,(1+q)U,(1+q)V)$. This gives 210 positive definite rational matrices on each relaxation interval. For $i\ge I$ the two stationary matrices have degree two in $q$, with the last reserve conservatively bounded below by $I(1/(2c)-\beta)(p+qv)^2$. Six positive definite Bernstein matrices on $[0,1/I]$ certify the whole remaining half-line. Since $s=1+ml\ge1+22/8>2$, the boundary reserve of Theorem~\ref{th:unit} applies. Telescoping proves the assertion, including $m=J$ with empty tail. The arithmetic is in \texttt{constant\_range.py}.
+
+For $3\le N\le22$ we give a separate polynomial certificate. Multiply every dual weight of Theorem~\ref{th:adjacent} by $K_0=2s(s+1)$. Each original weight is then quadratic or lower in $l$. Number the nonorigin points of each table consecutively, with last index $h$ at $y_N$. Let $Z_0=0$, $Z_h=s$, $Z_i=2s-(i-1)l$ at $x_i$ and $Z_i=2s-(i-1)l-1$ at each interior nonsmooth point. To parameterize additional flows, choose $a_{ij}$ for $0<i<h$, $0<j\le h$, $i\ne j$. Increase the weight $i\to j$ by $Z_i a_{ij}$ and $i\to0$ by $u=a_{ij}(Z_j-Z_i)$. Add $u+Z_i a_{ij}$ to $h\to i$, subtract $Z_i a_{ij}$ from $h\to j$ when $j<h$, and subtract $u$ from $h\to0$. All vertex balances and the first moment at source $i$ are preserved. The smooth table also permits varying the two origin arrows $0\to i,0\to N$ by $v=b_i Z_N$, $w=-b_i Z_i$ for $i\ne N$. Subtract $v,w$ from $h\to i,h\to N$ respectively, omitting the self edge at $i=h$, and add $v+w$ to $h\to0$. This preserves the origin moment and vertex balances. The remaining source moment at $h$ follows from the total moments and flows.
+
+The node arrays of \texttt{constant-short-range.json} give affine interpolation of all free $a_{ij},b_i$ in $l$. Each resulting total weight has degree at most two. Its three Bernstein coefficients are nonnegative. The full dual matrix is the sum of the directed smooth and nonsmooth inequalities and $(s+1)w_1^2/2$ from the initial radius. It has the affine equality null direction as above, checked also directly at the four cubic interpolation nodes. Against this direction each source slope on the equality path is constant and each source or target position is affine in $l$, so the resulting vector has degree at most three. On $w_1=0$ the matrix has degree at most three. For its evaluations $L,U,V,R$ at relative nodes $0,1/3,2/3,1$, the four Bernstein matrices are
+\[
+ L,\quad (18U-9V-5L+2R)/6,\quad(18V-9U-5R+2L)/6,\quad R.
+\]
+Exact positive pivots at every node of every listed horizon prove the bound throughout. The verifier \texttt{constant\_finite\_range.py} recalculates all edge weights and matrices from the free coordinates.
+
+At two queries let $r=(1+\sqrt5)/2$. The polynomial certificate in \texttt{constant-two.json} covers the interval through $r$. The extra equality at $r$ is the sign-crossing trajectory. On the reduced coordinate order $(p_1,p_2,d_1,d_2,t)$ its null direction is $(0,0,r,-1,0)$. The checker multiplies the endpoint matrix by this vector and checks positive definiteness on $d_1=0$. Its other Bernstein matrices are positive definite. The arithmetic in \texttt{constant\_two.py} reduces expressions modulo $r^2-r-1$ and proves every strict sign by rational isolating intervals obtained with integer square roots. This also handles two queries at the closed endpoint.
+\end{proof}

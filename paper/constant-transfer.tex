@@ -1,0 +1,39 @@
+\subsection{The full proximal interval at unit relaxation}
+\begin{theorem}\label{th:unit}
+At $\lambda=1$ the sharp bound of Conjecture 5.1 holds at all horizons for all admissible functions and all $0<\gamma L\le2\sqrt2-1$. For $N\ge2$ it holds even at the cap $183/100$.
+\end{theorem}
+\begin{proof}
+Use the table, normalization and $H=2s$ of Theorem~\ref{th:adjacent}. Write $l=1$, $c=183/100$, $m=N-1$, $u_i=d_{i+1}-d_i$ and $v_i=p_{i+1}-p_i$. At one query the boundary form in that theorem is nonnegative for $C(C+2)\le7$: its second diagonal is $2-C>0$ and the determinant is nonnegative by substitution of $s=1$. For $2\le N\le11$, rational unrestricted dual certificates at $c$ are supplied as \texttt{constant-}$N$ for $N\le4$ and \texttt{unit-}$N$ for $5\le N\le11$. For the rest assume $m\ge J=11$ and use $c$ as the smoothness cap.
+
+The constant data used below are rational and are given in \texttt{constant-unit-full.json}. Modify the internal weights on the first $J+1$ queries by the local circulation described in Theorem~\ref{th:prefix}. The first $J$ original summands, plus this circulation's correction, form a positive definite rational Gram matrix on $p_1,\ldots,p_{J+1},u_1,\ldots,u_J$. The verifier checks all $23$ Schur pivots. On the rest of the trajectory the original $i$th summand before the square completion is
+\[
+ H_i=\frac{l}{2c}\|p_i\|^2-il\langle p_i,u_i\rangle+
+ i[(i-1)l(1-l/2)+1-l^2/2]\|u_i\|^2+
+ i[(i-1)l/c+l/(2c)-1]\|v_i\|^2 .
+\]
+The remaining square involving $V$ is nonnegative. The two-by-two boundary form in Theorem~\ref{th:adjacent} is at least $ml\|p_N\|^2/(2c)$. Indeed its unscaled second diagonal is $2s-cr^2>0$. After subtracting $(s-1)\|p_N\|^2$ in the numerator, the determinant becomes
+\[
+ \frac{4s}{(s+1)^2}\big[3s^2+(3-c^2-2c)s+1\big].
+\]
+Its bracket has positive coefficients as a polynomial in $s-2$, and $s\ge2$.
+
+For $J<i<m$ change both tables by a forward edge of length two. In the weights scaled by $H$, add $A_i=a l(i-1)^2$ at $(i,i+2)$, subtract $2A_i$ at $(i,i+1)$ and subtract $A_i$ at each of $(i+1,i)$ and $(i+1,i+2)$. This change has zero flow and zero first moments. Since $0<a<1/3$, total removal at forward edge $(i,i+1)$ is at most $3al(i-1)^2\le i(i-1)l$, and the backward edge has at least that original forward weight. The prefix modifications and these transfers have disjoint edge sets. On writing $u=u_i,v=v_i,U=u_{i+1},V'=v_{i+1}$, the added quadratic equals $A_i$ times
+\[
+ (l-1)\|u\|^2+\langle u,U\rangle
+  +\langle u,V'\rangle-\langle v,U\rangle
+  +(\langle v,V'\rangle-\|v\|^2)/c .
+\]
+Denote this correction by $E_i$. Direct substitution of the four edges proves the identity; it is also checked entry by entry after polarization.
+
+For scalar inputs define, with $x_i=(u_i,v_i)^\top$,
+\[
+ W_i=l\left[\beta(i-1)p_i^2+(i-1)p_i h^\top x_i+
+                       (i-1)^2 x_i^\top Kx_i\right],
+\]
+where $\beta,h,K$ and $a$ are the recorded rational numbers. The checker verifies $W_{J+1}\ge0$ and $0<\beta<1/(2c)$. For $i>J$ set $q=1/i$ and scale the difference coordinates to $i x_i,i x_{i+1}$. Then $(H_i+E_i+W_{i+1}-W_i)/l$ is a quadratic form on five scalars whose matrix is a polynomial of degree at most two in $q$. In the last cell $i=m$ use
+\[
+ [H_m+ml\beta p_N^2-W_m]/l
+       +(J+1)(1/(2c)-\beta)p_N^2
+\]
+in the three scaled coordinates $p_m,mu_m,mv_m$. It is bounded above by the available last cell and terminal budget divided by $l$. Its matrix again has degree at most two. In both cases take $0\le q\le 1/(J+1)$. From the endpoint and midpoint matrix evaluations $D_0,D_{1/2},D_1$, the checker forms the three Bernstein matrices $D_0,2D_{1/2}-(D_0+D_1)/2,D_1$. Every matrix has strictly positive rational Schur pivots. The nonnegative Bernstein basis gives positivity throughout the interval. Telescoping leaves $W_{J+1}\ge0$. When $m=J$ the tail is empty and only the prefix and nonnegative boundary are needed. Applying the scalar proof coordinatewise proves the result. The complete half-line arithmetic is in \texttt{constant\_transfer.py}. Sharpness follows from Theorem~\ref{th:scalar}.
+\end{proof}
